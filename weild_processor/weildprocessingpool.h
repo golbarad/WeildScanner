@@ -8,6 +8,7 @@
 #include <deque>
 #include "frameweildprocessing.h"
 #include "weildtracker.h"
+#include "qdebug.h"
 
 /*
     Класс инкапсулирующий пул потгоков обработчиков изображений шва

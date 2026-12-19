@@ -2,7 +2,6 @@
 #define APPSTRUCTS_H
 #include "apcamera/cvmetatypes.h"
 
-#include "windows.h"
 #include <QApplication>
 #include <QObject>
 #include <QtCore>

@@ -88,10 +88,14 @@ void WeildProcessingPool::sendResult()
     const auto c=m_calibration.clone();
     auto *processor=w.processor;
     // Запускаем обработку
-    QMetaObject::invokeMethod(processor,
+//    QMetaObject::invokeMethod(processor,
+//        [processor,pending,p,c]{
+//            processor->processFrame(pending.image,pending.id,pending.timestamp,pending.generation,p,c);
+//        },Qt::QueuedConnection);
+    QTimer::singleShot(0, processor,
         [processor,pending,p,c]{
             processor->processFrame(pending.image,pending.id,pending.timestamp,pending.generation,p,c);
-        },Qt::QueuedConnection);
+        });
 }
 
 void WeildProcessingPool::submitFrame(const cv::Mat &image, qint64 timestamp)
@@ -105,7 +109,8 @@ void WeildProcessingPool::submitFrame(const cv::Mat &image, qint64 timestamp)
     m_pending={image.clone(),++m_nextFrame,m_generation,timestamp};
     if (!m_sendingScheduled) {
         m_sendingScheduled=true;
-        QMetaObject::invokeMethod(this,[this]{sendResult();},Qt::QueuedConnection);
+        //QMetaObject::invokeMethod(this,[this]{sendResult();},Qt::QueuedConnection);
+        QTimer::singleShot(0, this,[this]{sendResult();});
     }
 }
 

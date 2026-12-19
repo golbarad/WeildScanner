@@ -74,7 +74,10 @@ CameraOpenCv::OperationResult CameraOpenCv::runInCameraThread(
     });
 
     while (!state->done) {
-        if (!state->condition.wait(&state->mutex,deadline) && !state->done) {
+        const bool notified = deadline.isForever()
+            ? state->condition.wait(&state->mutex)
+            : state->condition.wait(&state->mutex, static_cast<unsigned long>(deadline.remainingTime()));
+        if (!notified && !state->done) {
             lock.unlock();
             emit captureError(QStringLiteral("Camera command timed out; it may still complete"));
             return OperationResult::Timeout;
@@ -104,16 +107,30 @@ CameraOpenCv::OperationResult CameraOpenCv::startCamera(int id, int fps, QSize s
 {
     return runInCameraThread([this,id,fps,size]{
         stopInThread();
-        if (!m_cap.open(id,cv::CAP_ANY)) {
-            emit captureError("Cannot open camera");
-            return false;
+#ifdef Q_OS_LINUX
+        // Negotiate the Arducam format and dimensions before streaming starts.
+        const auto pipeline=QStringLiteral(
+            "v4l2src device=/dev/video%1 io-mode=mmap ! "
+            "video/x-raw,format=GRAY8,width=%2,height=%3 ! videoconvert ! "
+            "video/x-raw,format=BGR ! appsink drop=true max-buffers=1 sync=false")
+            .arg(id).arg(size.width()).arg(size.height());
+        const bool configured=m_cap.open(pipeline.toStdString(),cv::CAP_GSTREAMER);
+        constexpr auto backend=cv::CAP_V4L2;
+#else
+        const bool configured=false;
+        constexpr auto backend=cv::CAP_ANY;
+#endif
+        if (!configured) {
+            if (!m_cap.open(id,backend)) {
+                emit captureError("Cannot open camera");
+                return false;
+            }
+            m_cap.set(cv::CAP_PROP_FRAME_WIDTH,size.width());
+            m_cap.set(cv::CAP_PROP_FRAME_HEIGHT,size.height());
+            m_cap.set(cv::CAP_PROP_FPS,fps);
+            m_cap.set(cv::CAP_PROP_BUFFERSIZE,1);
         }
-        m_cap.set(cv::CAP_PROP_FRAME_WIDTH,size.width());
-        m_cap.set(cv::CAP_PROP_FRAME_HEIGHT,size.height());
-        m_cap.set(cv::CAP_PROP_FPS,fps);
-        m_cap.set(cv::CAP_PROP_BUFFERSIZE,1);
         m_mode=Mode::Camera;
-        const double sourceFps=m_cap.get(cv::CAP_PROP_FPS);
         startTimer(fps);
         return true;
     });

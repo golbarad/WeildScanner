@@ -67,15 +67,13 @@ private:
         m_receivedRows = 0;
         m_absoluteRows = true;
         m_relativeRows = true;
-        // Measure, wait for completion, and return the image (section 10.3.1).
+        // Посылаем запрос на получение кадра
         sendRequest(QByteArray::fromHex("2da2"), Request::Capture);
     }
 
     void sendRequest(const QByteArray &command, Request request)
     {
-        // Replies have no request ID. A new source port isolates delayed rows
-        // from previous requests, including frames that timed out.
-        if (!m_socket->bind(QHostAddress::AnyIPv4, 0)) {
+        if (!m_socket->bind(QHostAddress(QHostAddress::AnyIPv4), 0)) {
             postError(CameraLS2::tr("LS2D: could not bind UDP socket: %1").arg(m_socket->errorString()));
             finishRequest();
             return;
@@ -147,12 +145,18 @@ private:
             std::chrono::steady_clock::now().time_since_epoch()).count();
         finishRequest();
         scheduleNextFrame();
-        // Keep at most one frame queued to the owner thread.
+
         if (m_camera->m_framePending.exchange(true)) return;
-        QMetaObject::invokeMethod(m_camera, [camera = m_camera, generation = m_generation, image, timestampNs] {
+//        QMetaObject::invokeMethod(m_camera, [camera = m_camera, generation = m_generation, image, timestampNs] {
+//            camera->m_framePending.store(false);
+//            if (camera->m_generation == generation) emit camera->frameCaptured(image, timestampNs);
+//        }, Qt::QueuedConnection);
+        auto camera = m_camera;
+        auto generation =m_generation;
+        QTimer::singleShot(0, m_camera, [camera, generation, image, timestampNs] {
             camera->m_framePending.store(false);
             if (camera->m_generation == generation) emit camera->frameCaptured(image, timestampNs);
-        }, Qt::QueuedConnection);
+        });
     }
 
     void requestTimedOut()
@@ -182,9 +186,14 @@ private:
 
     void postError(const QString &error)
     {
-        QMetaObject::invokeMethod(m_camera, [camera = m_camera, generation = m_generation, error] {
+//        QMetaObject::invokeMethod(m_camera, [camera = m_camera, generation = m_generation, error] {
+//            if (camera->m_generation == generation) emit camera->captureError(error);
+//        }, Qt::QueuedConnection);
+        auto camera = m_camera;
+        auto generation = m_generation;
+        QTimer::singleShot(0, m_camera, [camera, generation, error] {
             if (camera->m_generation == generation) emit camera->captureError(error);
-        }, Qt::QueuedConnection);
+        });
     }
 
     CameraLS2 *const m_camera;
@@ -226,7 +235,7 @@ ICamera::OperationResult CameraLS2::start(const Source &source)
     if (QThread::currentThread() != thread()) return OperationResult::WrongThread;
     const auto *network = std::get_if<Network>(&source);
     if (!network) return OperationResult::UnsupportedSource;
-
+    // Конфигурерием хост
     const QHostAddress address(network->address);
     if (address.protocol() != QAbstractSocket::IPv4Protocol || address == QHostAddress::AnyIPv4
         || address == QHostAddress::Broadcast || address.isMulticast()
@@ -234,18 +243,28 @@ ICamera::OperationResult CameraLS2::start(const Source &source)
         emit captureError(tr("LS2D: invalid IPv4 address, UDP port, frame rate or timeout"));
         return OperationResult::Failed;
     }
-
-    const bool queued = QMetaObject::invokeMethod(m_worker,
-        [worker = m_worker, address, config = *network, generation = ++m_generation] {
+    // Запускаем обработку
+//    const bool queued = QMetaObject::invokeMethod(m_worker,
+//        [worker = m_worker, address, config = *network, generation = ++m_generation] {
+//            worker->start(address, config.fps, config.port, config.timeoutMs, generation);
+//        }, Qt::QueuedConnection);
+    //return queued ? OperationResult::Pending : OperationResult::Failed;
+    auto config = *network;
+    auto worker = m_worker;
+    auto generation = ++m_generation;
+    QTimer::singleShot(0, m_worker,
+        [worker, address, config, generation] {
             worker->start(address, config.fps, config.port, config.timeoutMs, generation);
-        }, Qt::QueuedConnection);
-    return queued ? OperationResult::Pending : OperationResult::Failed;
+        });
+    return OperationResult::Pending;
 }
 
 ICamera::OperationResult CameraLS2::stopCamera()
 {
     if (QThread::currentThread() != thread()) return OperationResult::WrongThread;
     ++m_generation;
-    const bool queued = QMetaObject::invokeMethod(m_worker, [worker = m_worker] { worker->stop(); }, Qt::QueuedConnection);
-    return queued ? OperationResult::Pending : OperationResult::Failed;
+    //const bool queued = QMetaObject::invokeMethod(m_worker, [worker = m_worker] { worker->stop(); }, Qt::QueuedConnection);
+    auto worker = m_worker;
+    QTimer::singleShot(0, m_worker, [worker] {worker->stop();});
+    return OperationResult::Pending;
 }

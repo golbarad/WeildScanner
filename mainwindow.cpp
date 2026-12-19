@@ -79,6 +79,9 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     });
     recordMenu->addAction(tr("Завершить запись"),this,[this]{m_weildPool->stopRecording(); report(tr("Запись завершена."));});
     if (QCoreApplication::arguments().contains("--synthetic")) QTimer::singleShot(0,this,&MainWindow::startSynthetic);
+    ui->menubar->setNativeMenuBar(false);
+
+    switchCamera(0,true);
 }
 MainWindow::~MainWindow()
 {
@@ -161,7 +164,7 @@ void MainWindow::switchCamera(int id,bool on)
     actions[id]->setChecked(true);
     m_sourceLabel->setText(tr("Камера %1 · запрос 80 FPS · %2").arg(id)
         .arg(m_realCalibration.valid() ? tr("калибровка загружена") : tr("Калибровка камеры остутствует")));
-    const auto size=m_realCalibration.valid() ? m_realCalibration.imageSize : cv::Size(640,480);
+    const auto size=m_realCalibration.valid() ? m_realCalibration.imageSize : cv::Size(1280,720);
     QSettings().setValue(CameraIdKey,id);
     m_camera->start(ICamera::Device{id,80,QSize(size.width,size.height)});
 }

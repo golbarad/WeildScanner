@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.13)
 project(WeildScanner VERSION 0.2 LANGUAGES CXX)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
@@ -6,10 +6,12 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Keep the existing local OpenCV installation as a default; allow a toolchain override.
-if(NOT OpenCV_DIR AND EXISTS "J:/cv-qt/opencv_5.0.0/build/install/OpenCVConfig.cmake")
-    set(OpenCV_DIR "J:/cv-qt/opencv_5.0.0/build/install" CACHE PATH "OpenCV package directory")
-endif()
+find_package(Qt5 REQUIRED COMPONENTS Widgets Network)
+get_filename_component(PARENT_DIR "${CMAKE_SOURCE_DIR}" DIRECTORY)
+
+#if (NOT OpenCV_DIR AND EXISTS "/opencv/build/install/OpenCVConfig.cmake")
+#    set(OpenCV_DIR "/opencv/build/install" CACHE PATH "OpenCV package directory")
+#endif()
 find_package(OpenCV REQUIRED)
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Network)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Network)
@@ -17,6 +19,7 @@ get_filename_component(PARENT_DIR "${CMAKE_SOURCE_DIR}" DIRECTORY)
 add_compile_definitions(OPENCV_LINK_AS_SHARED NOMINMAX
     PATH_NAME_CAMERA_PARAMS_FILE="${PARENT_DIR}/settings/camera.xml"
     PATH_NAME_FACE_MODELS_DIR="${PARENT_DIR}/settings")
+
 
 # Reusable module, still in the existing apcamera directory and Qt/OpenCV stack.
 # add_library(weild_module STATIC
@@ -28,10 +31,12 @@ add_compile_definitions(OPENCV_LINK_AS_SHARED NOMINMAX
 #     apcamera/weildrobotoutput.h apcamera/weildrobotoutput.cpp
 #     apcamera/cameraopencv.h apcamera/cameraopencv.cpp)
 # target_include_directories(weild_module PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${OpenCV_INCLUDE_DIRS})
-# target_link_libraries(weild_module PUBLIC Qt${QT_VERSION_MAJOR}::Widgets ${OpenCV_LIBS})
+# target_link_libraries(weild_module PUBLIC Qt5::Widgets ${OpenCV_LIBS})
+
 
 set(PROJECT_SOURCES
-    main.cpp mainwindow.cpp mainwindow.h mainwindow.ui appstructs.cpp appstructs.h
+    main.cpp mainwindow.cpp mainwindow.h mainwindow.ui
+    #appstructs.cpp appstructs.h
     apcamera/easyimageview.cpp apcamera/easyimageview.h
     weild_processor/weildprofileview.cpp weild_processor/weildprofileview.h
     weild_processor/framesynchronizer.h weild_processor/framesynchronizer.cpp
@@ -45,25 +50,14 @@ set(PROJECT_SOURCES
     apcamera/camerals2.h apcamera/camerals2.cpp
     logger/logger.cpp logger/logger.h)
 
-if(QT_VERSION_MAJOR EQUAL 6)
-    qt_add_executable(WeildScanner MANUAL_FINALIZATION ${PROJECT_SOURCES})
-else()
-    add_executable(WeildScanner ${PROJECT_SOURCES})
-endif()
+add_executable(WeildScanner ${PROJECT_SOURCES})
 target_include_directories(WeildScanner PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}/apcamera
     ${CMAKE_CURRENT_SOURCE_DIR}/logger
     ${OpenCV_INCLUDE_DIRS})
-target_link_libraries(WeildScanner PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Network ${OpenCV_LIBS})
+target_link_libraries(WeildScanner PRIVATE Qt5::Widgets Qt5::Network ${OpenCV_LIBS})
 set_target_properties(WeildScanner PROPERTIES WIN32_EXECUTABLE TRUE MACOSX_BUNDLE TRUE)
-
-# Copy the OpenCV DLLs for this installation, without encoding its version in names.
-file(GLOB OPENCV_RUNTIME_DLLS "${OpenCV_DIR}/x64/mingw/bin/libopencv_*.dll")
-if(OPENCV_RUNTIME_DLLS)
-    add_custom_command(TARGET WeildScanner POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        ${OPENCV_RUNTIME_DLLS} $<TARGET_FILE_DIR:WeildScanner>)
-endif()
 #include(CTest)
 #if(BUILD_TESTING)
     #add_executable(weild_tests tests/weild_tests.cpp)
@@ -85,16 +79,6 @@ if(BUILD_OVERLAY_TESTS)
     set_tests_properties(dualframe_overlay PROPERTIES TIMEOUT 20)
 endif()
 
-option(BUILD_LS2_TESTS "Build the LS2D UDP loopback tests" OFF)
-if(BUILD_LS2_TESTS)
-    enable_testing()
-    find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Test)
-    add_executable(camerals2_tests tests/camerals2_tests.cpp apcamera/icamera.h apcamera/camerals2.h apcamera/camerals2.cpp)
-    target_include_directories(camerals2_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-    target_link_libraries(camerals2_tests PRIVATE Qt${QT_VERSION_MAJOR}::Network Qt${QT_VERSION_MAJOR}::Test opencv_core)
-    add_test(NAME camerals2_loopback COMMAND camerals2_tests)
-    set_tests_properties(camerals2_loopback PROPERTIES TIMEOUT 20)
-endif()
 
 include(GNUInstallDirs)
 install(TARGETS WeildScanner BUNDLE DESTINATION . LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
