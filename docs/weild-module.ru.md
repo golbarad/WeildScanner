@@ -11,17 +11,20 @@ classDiagram
     QObject <|-- FrameWeildProcessing
     QObject <|-- WeildRobotOutput
     QWidget <|-- WeildProfileView
-    MainWindow --> CameraOpenCv : источник
+    MainWindow *-- FrameSynchronizer
+    FrameSynchronizer *-- "2" CameraOpenCv : камеры 0 и 1
+    FrameSynchronizer --> WeildProcessingPool : frameReady
+    MainWindow --> CameraOpenCv : видео или синтетика
     MainWindow --> WeildProcessingPool : настройки и калибровка
     CameraOpenCv --> WeildProcessingPool : frameCaptured + monotonic timestamp
-    WeildProcessingPool o-- "2" FrameWeildProcessing : отдельные QThread
+    WeildProcessingPool o-- "10" FrameWeildProcessing : отдельные QThread
     FrameWeildProcessing *-- WeildDetect : частный экземпляр
     WeildDetect *-- Parameters : параметры шва и обработки
     WeildDetect *-- Calibration : камера и лазерная плоскость
     WeildDetect ..> Result : результат одного кадра
     FrameWeildProcessing --> WeildProcessingPool : processingFinished
     WeildProcessingPool *-- WeildTracker : последовательное слежение
-    WeildProcessingPool --> EasyImageView : imageProcessed
+    WeildProcessingPool --> EasyImageView : measurementReady
     WeildProcessingPool --> WeildProfileView : measurementReady
     WeildProcessingPool --> WeildRobotOutput : measurementReady
     WeildProcessingPool --> JSONL : измерения и диагностика
@@ -58,9 +61,11 @@ classDiagram
 
 ## Захват, очередь и слежение
 
-`CameraOpenCv` работает в отдельном потоке; поддерживает камеру по ID, видеофайл и физически спроецированную синтетику. Таймер использует `Qt::PreciseTimer`. Для камеры запрашиваются 80 FPS и разрешение калибровки (по умолчанию 640×480). Поддержка этих режимов определяется камерой и backend OpenCV; получение Global Shutter, экспозиции и аппаратного timestamp через SDK конкретной камеры в этом модуле не реализовано.
+При запуске `FrameSynchronizer` открывает камеры 0 (слева) и 1 (справа). Каждый экземпляр `CameraOpenCv` работает в своём потоке. Приложение запрашивает 80 кадров/с и разрешение из калибровки или 1280×720 по умолчанию.
 
-`frameCaptured` подключён к `submitFrame` через `Qt::DirectConnection`. Этот вход потокобезопасен: копирует буфер до возврата в захват и сохраняет только последний ожидающий кадр. В работе максимум два кадра и один ожидающий. GUI не получает отдельную очередь исходных кадров.
+Синхронизатор хранит по одному последнему кадру с каждой камеры. Если разница во времени завершения чтения не превышает 10 мс, он передаёт оба кадра и их метки времени в `DualFrame` и очищает буфер. При превышении допуска отбрасывает более ранний кадр. Параметр `maxSkewNs` метода `start` задаёт допуск в наносекундах. Программное сопоставление кадров не гарантирует одновременную экспозицию. При ошибке одной камеры захват останавливается на обеих.
+
+Сигнал `frameReady` подключён к `WeildProcessingPool::submitPair` через `Qt::DirectConnection`. Пул хранит одну ожидающую пару и передаёт её обработчику целиком. Детектор использует левую камеру и её калибровку. `EasyImageView` показывает оба изображения и наносит разметку только слева. Для одиночных источников правый кадр остаётся пустым.
 
 Время — локальное монотонное `steady_clock`, наносекунды, фиксируется после получения изображения. Для видео воспроизведение идёт с частотой файла; это время выдачи, а не исходный timestamp съёмки. Для аппаратной синхронизации с роботом нужна привязка к часам камеры/робота.
 
@@ -88,7 +93,7 @@ classDiagram
 
 ## Интерфейс и настройки
 
-- **Источник:** камеры 0–3, видеофайл, синтетический V-шов, остановка. При обычном старте источник выбирается пользователем.
+- **Источник:** камеры 0 и 1, LS2D, видеофайл, синтетический V-шов, остановка. При запуске с `--synthetic` приложение сразу включает синтетический источник.
 - **Параметры шва:** рабочее Z и допуск, порог сигнала, качество, допустимые размеры, ошибка аппроксимации и длительность прогноза. Изменения вступают в силу по кнопке «Применить параметры».
 - Полный набор параметров, включая ROI, углы, ограничения полосы и очереди, можно сохранить/загрузить YAML/XML. Пример — `examples/weild-parameters.yml`.
 - **Запись:** журнал JSONL, по одному результату в строке. Новый запуск записи дописывает файл; ошибка записи выводится в диагностику и останавливает запись.
@@ -103,6 +108,8 @@ classDiagram
 Журнал дополнительно содержит исходный измеренный корень в системе камеры, фильтрованную позицию, размеры, время обработки, число пропущенных кадров и диагностическую причину отказа. Запись изображений/видеофайла не выполняется.
 
 ## Сборка и проверка
+
+Для проверки синхронизации без камер включите `-DBUILD_OVERLAY_TESTS=ON`, соберите цель `dualframe_tests` и запустите `ctest -R dualframe_overlay --output-on-failure` из каталога сборки.
 
 На текущем Windows-окружении:
 

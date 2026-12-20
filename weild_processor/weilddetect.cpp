@@ -395,10 +395,7 @@ WeildDetect::Result WeildDetect::process(const cv::Mat &image, quint64 id, qint6
             cv::Mat gray;
             if (image.channels()==1) gray=image;
             else cv::cvtColor(image,gray,image.channels()==3 ? cv::COLOR_BGR2GRAY : cv::COLOR_BGRA2GRAY);
-            // Копируем ссылку на текущий фрейм
-            // (сейчас для теста левый и правый фрейм ссылаютсся на один и тот же кадр)
             r.overlay.left_frame = image;
-            r.overlay.right_frame = image;
             r.laserPixels = extractLine(gray);
             // Захватываемя область
             cv::Rect roi=m_parameters.target_rect.empty() ? cv::Rect(0,0,gray.cols,gray.rows) :

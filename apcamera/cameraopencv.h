@@ -13,14 +13,16 @@
 /*
     Класс инкапсулирующий работу с кмерой opencv
 */
+
 class CameraOpenCv : public ICamera
 {
     Q_OBJECT
 public:
     explicit CameraOpenCv(QObject *parent = nullptr);
     ~CameraOpenCv() override;
-    // Timeout stops waiting, not the queued operation.
+    // Ассинхронный запуск
     OperationResult start(const Source &source) override;
+    // Ассинхронная отсновка
     OperationResult stopCamera() override;
 
 signals:

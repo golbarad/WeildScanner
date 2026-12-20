@@ -39,8 +39,8 @@ public:
     void stopRecording();
     void reset();
 
-    // Запуск обработки фрейма, возвращает копию захваченного кадра;
-    // (работает в потоке камеры (соединеяется через DirectConnection))
+    // Кадры пары передаются из потока камеры и используются только для чтения.
+    void submitPair(const FrameSynchronizer::DualFrame &frames);
     void submitFrame(const cv::Mat &image, qint64 timestampNs);
 
 signals:
@@ -58,7 +58,7 @@ private:
 
     //структура последнего захваченного кадра
     struct Pending {
-        cv::Mat image;
+        FrameSynchronizer::DualFrame frames;
         quint64 id=0, generation=0;
         qint64 timestamp=0;
     };

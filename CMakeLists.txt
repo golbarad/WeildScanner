@@ -70,11 +70,12 @@ if(BUILD_OVERLAY_TESTS)
     enable_testing()
     find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Test)
     add_executable(dualframe_tests tests/dualframe_tests.cpp apcamera/easyimageview.cpp
+        apcamera/icamera.h apcamera/cameraopencv.h weild_processor/framesynchronizer.cpp
         weild_processor/weilddetect.cpp weild_processor/weildsynthetic.cpp
         weild_processor/weildprocessingpool.cpp weild_processor/frameweildprocessing.cpp
         weild_processor/weildtracker.cpp weild_processor/weildrobotoutput.cpp)
     target_include_directories(dualframe_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/apcamera)
-    target_link_libraries(dualframe_tests PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Test opencv_calib3d)
+    target_link_libraries(dualframe_tests PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Test opencv_calib3d opencv_videoio)
     add_test(NAME dualframe_overlay COMMAND dualframe_tests -platform offscreen)
     set_tests_properties(dualframe_overlay PROPERTIES TIMEOUT 20)
 endif()

@@ -20,10 +20,6 @@
 
 LOGGER_ALLOC(1)
 
-namespace {
-constexpr auto CameraIdKey = "Camera/id";
-}
-
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
@@ -44,25 +40,29 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     ui->verticalLayout_2->addWidget(m_measurement);
     createParameterPanel();
 
-    setCamera(new CameraLS2);
+    //инициализируем синхронизатор потока с камер
+    connect(&m_frameSynchronizer,&FrameSynchronizer::frameReady,
+            m_weildPool,&WeildProcessingPool::submitPair,Qt::DirectConnection);
+    connect(&m_frameSynchronizer,&FrameSynchronizer::captureError,this,[this](const QString &error){
+        m_weildPool->reset();
+        m_sourceLabel->setText(error);
+        m_measurement->setText(tr("Измерения остановлены."));
+        report(error);
+    });
     connect(m_weildPool,&WeildProcessingPool::measurementReady,ui->m_camViw,&EasyImageView::updateResult);
     connect(m_weildPool,&WeildProcessingPool::measurementReady,ui->m_navView,&WeildProfileView::showResult);
     connect(m_weildPool,&WeildProcessingPool::measurementReady,this,&MainWindow::showMeasurement);
     connect(m_weildPool,&WeildProcessingPool::measurementReady,m_robotOutput,&WeildRobotOutput::publish);
     connect(m_weildPool,&WeildProcessingPool::diagnostic,this,&MainWindow::report);
-    connect(ui->actionCamera0,&QAction::triggered,this,&MainWindow::switchToCamera_0);
-    connect(ui->actionCamera1,&QAction::triggered,this,&MainWindow::switchToCamera_1);
-    connect(ui->actionCamera2,&QAction::triggered,this,&MainWindow::switchToCamera_2);
-    connect(ui->actionCamera3,&QAction::triggered,this,&MainWindow::switchToCamera_3);
+
     ui->menuCamera->setTitle(tr("Источник"));
-    ui->menuCamera->addSeparator();
-    ui->menuCamera->addAction(tr("LS2D"),this,&MainWindow::switchToLS2);
+    ui->menuCamera->addAction(tr("Камеры 0 и 1"),this,&MainWindow::switchToDefCamera);
+    //ui->menuCamera->addAction(tr("LS2D"),this,&MainWindow::switchToLS2);
     ui->menuCamera->addAction(tr("Открыть видео…"),this,&MainWindow::openVideo);
     ui->menuCamera->addAction(tr("Синтетический V-шов"),this,&MainWindow::startSynthetic);
     ui->menuCamera->addAction(tr("Остановить"),this,[this]{
-        m_camera->stopCamera(); m_weildPool->reset();
+        stopSource(); m_weildPool->reset();
         ui->m_navView->showResult({});
-        for(auto *a:{ui->actionCamera0,ui->actionCamera1,ui->actionCamera2,ui->actionCamera3}) a->setChecked(false);
         m_sourceLabel->setText(tr("Источник остановлен."));
         m_measurement->setText(tr("Измерения остановлены."));
         m_robotOutput->publish({});
@@ -78,14 +78,15 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
         if (!path.isEmpty() && m_weildPool->startRecording(path)) report(tr("Запись: ")+path);
     });
     recordMenu->addAction(tr("Завершить запись"),this,[this]{m_weildPool->stopRecording(); report(tr("Запись завершена."));});
-    if (QCoreApplication::arguments().contains("--synthetic")) QTimer::singleShot(0,this,&MainWindow::startSynthetic);
     ui->menubar->setNativeMenuBar(false);
-
-    switchCamera(0,true);
+    if (QCoreApplication::arguments().contains("--synthetic"))
+        startSynthetic();
+    else
+        switchToDefCamera();
 }
 MainWindow::~MainWindow()
 {
-    delete m_camera;
+    stopSource();
     delete m_weildPool;
     delete ui;
 }
@@ -115,70 +116,59 @@ void MainWindow::report(const QString &message)
 }
 void MainWindow::setCamera(ICamera *camera)
 {
-    delete m_camera;
-    m_camera=camera;
-    connect(m_camera,&ICamera::frameCaptured,m_weildPool,
-        [this](cv::Mat frame,qint64 timestamp){m_weildPool->submitFrame(frame,timestamp);},Qt::DirectConnection);
-    connect(m_camera,&ICamera::captureError,this,&MainWindow::report);
-    connect(m_camera,&ICamera::sourceFinished,this,[this]{report(tr("Видеофайл закончился."));});
+//    m_camera=camera;
+//    connect(m_camera,&ICamera::frameCaptured,m_weildPool,
+//        [this](cv::Mat frame,qint64 timestamp){m_weildPool->submitFrame(frame,timestamp);},Qt::DirectConnection);
+//    connect(m_camera,&ICamera::captureError,this,&MainWindow::report);
+//    connect(m_camera,&ICamera::sourceFinished,this,[this]{report(tr("Видеофайл закончился."));});
+}
+void MainWindow::stopSource()
+{
+    m_frameSynchronizer.stop();
+//    delete m_camera;
+//    m_camera=nullptr;
 }
 void MainWindow::configureSource(bool synthetic, CameraBackend backend)
 {
-    m_camera->stopCamera();
-    const bool usingLS2=qobject_cast<CameraLS2 *>(m_camera)!=nullptr;
-    if (backend==CameraBackend::LS2 && !usingLS2)
+    stopSource();
+    if (backend==CameraBackend::LS2)
         setCamera(new CameraLS2);
-    else if (backend==CameraBackend::OpenCv && usingLS2)
+    else if (backend==CameraBackend::OpenCv)
         setCamera(new CameraOpenCv);
     m_synthetic=synthetic;
     QString error;
     m_weildPool->configure(m_parameters,synthetic ? WeildSynthetic::calibration() : m_realCalibration,&error);
     ui->m_navView->showResult({});
-    m_measurement->setText(tr("Ожидание нового кадра. Интерфейс робота: заглушка."));
     m_robotOutput->publish({});
-    for(auto *a:{ui->actionCamera0,ui->actionCamera1,ui->actionCamera2,ui->actionCamera3}) a->setChecked(false);
 }
-void MainWindow::switchToLS2()
+//void MainWindow::switchToLS2()
+//{
+//    configureSource(false,CameraBackend::LS2);
+//    const ICamera::Network network;
+//    const auto result=m_camera->start(network);
+//    if (result!=ICamera::OperationResult::Pending && result!=ICamera::OperationResult::Success) {
+//        m_sourceLabel->setText(tr("Не удалось запустить LS2D."));
+//        m_measurement->setText(tr("Измерения остановлены."));
+//        return;
+//    }
+//    m_sourceLabel->setText(tr("LS2D %1:%2 · запрос %3 кадр/с · %4")
+//        .arg(network.address).arg(network.port).arg(network.fps)
+//        .arg(m_realCalibration.valid() ? tr("калибровка загружена") : tr("калибровка отсутствует")));
+//}
+void MainWindow::switchToDefCamera()
 {
-    configureSource(false,CameraBackend::LS2);
-    const ICamera::Network network;
-    const auto result=m_camera->start(network);
-    if (result!=ICamera::OperationResult::Pending && result!=ICamera::OperationResult::Success) {
-        m_sourceLabel->setText(tr("Не удалось запустить LS2D."));
-        m_measurement->setText(tr("Измерения остановлены."));
-        return;
-    }
-    m_sourceLabel->setText(tr("LS2D %1:%2 · запрос %3 кадр/с · %4")
-        .arg(network.address).arg(network.port).arg(network.fps)
-        .arg(m_realCalibration.valid() ? tr("калибровка загружена") : tr("калибровка отсутствует")));
-}
-void MainWindow::switchCamera(int id,bool on)
-{
-    if (!on) {
-        m_camera->stopCamera(); m_weildPool->reset();
-        m_sourceLabel->setText(tr("Источник остановлен."));
-        return;
-    }
-    configureSource(false);
-    QAction *actions[]={ui->actionCamera0,ui->actionCamera1,ui->actionCamera2,ui->actionCamera3};
-    actions[id]->setChecked(true);
-    m_sourceLabel->setText(tr("Камера %1 · запрос 80 FPS · %2").arg(id)
-        .arg(m_realCalibration.valid() ? tr("калибровка загружена") : tr("Калибровка камеры остутствует")));
+    configureSource(false,CameraBackend::Stereo);
     const auto size=m_realCalibration.valid() ? m_realCalibration.imageSize : cv::Size(1280,720);
-    QSettings().setValue(CameraIdKey,id);
-    m_camera->start(ICamera::Device{id,80,QSize(size.width,size.height)});
+    if (m_frameSynchronizer.start(QSize(size.width,size.height),80))
+        m_sourceLabel->setText(tr("Камеры 0 и 1 · запрос 80 FPS · %1")
+            .arg(m_realCalibration.valid() ? tr("калибровка загружена") : tr("калибровка отсутствует")));
 }
-void MainWindow::switchToDefCamera() {switchCamera(std::clamp(QSettings().value(CameraIdKey,0).toInt(),0,3),true);}
-void MainWindow::switchToCamera_0(bool on) {switchCamera(0,on);}
-void MainWindow::switchToCamera_1(bool on) {switchCamera(1,on);}
-void MainWindow::switchToCamera_2(bool on) {switchCamera(2,on);}
-void MainWindow::switchToCamera_3(bool on) {switchCamera(3,on);}
 
 void MainWindow::startSynthetic()
 {
     configureSource(true);
     m_sourceLabel->setText(tr("СИНТЕТИКА · ширина 20 мм, глубина 6 мм · тестовая калибровка"));
-    m_camera->start(ICamera::Synthetic{});
+    //m_camera->start(ICamera::Synthetic{});
 }
 void MainWindow::openVideo()
 {
@@ -186,7 +176,7 @@ void MainWindow::openVideo()
     if(path.isEmpty()) return;
     configureSource(false);
     m_sourceLabel->setText(tr("Видео: ")+path);
-    // m_camera->start(ICamera::Video{path});
+    //m_camera->start(ICamera::Video{path});
 }
 void MainWindow::loadCalibration()
 {

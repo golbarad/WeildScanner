@@ -25,6 +25,3 @@ int main(int argc, char *argv[])
     w.show();
     return QApplication::exec();
 }
-
-
-//gst-launch-1.0 -v   v4l2src device=/dev/video0 io-mode=mmap   ! 'video/x-raw,format=GRAY8,width=1600,height=1300'   ! videoconvert   ! ximagesink sync=false

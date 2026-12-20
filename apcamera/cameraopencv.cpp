@@ -4,7 +4,9 @@
 #include <QDebug>
 #include <algorithm>
 #include <cmath>
+#include <chrono>
 #include <exception>
+#include <utility>
 
 CameraOpenCv::CameraOpenCv(QObject *parent) : ICamera(nullptr)
 {
@@ -22,7 +24,6 @@ CameraOpenCv::~CameraOpenCv()
     QThread *ownerThread=QThread::currentThread();
     if (ownerThread==m_thread)
         qFatal("CameraOpenCv must be destroyed outside its capture thread");
-
     const auto result=runInCameraThread(
         [this,ownerThread]{
             stopInThread(); moveToThread(ownerThread);
@@ -45,13 +46,13 @@ CameraOpenCv::OperationResult CameraOpenCv::runInCameraThread(
     if (!m_thread->isRunning())
         return OperationResult::ThreadNotRunning;
 
+    //Запускаем ассинхронное выполение функции
     auto state=QSharedPointer<Completion>::create();
     QMutexLocker lock(&state->mutex);
-    QTimer::singleShot(0,this,[this,state,operation=std::move(operation)]{
+    QTimer::singleShot(0,this,[this, state, operation=std::move(operation)]{
         bool success=false;
         QString error;
         try {
-            //выполняемая операция
             success=operation();
         } catch (const std::exception &e) {
             error=QString::fromUtf8(e.what());
@@ -60,9 +61,7 @@ CameraOpenCv::OperationResult CameraOpenCv::runInCameraThread(
         }
         if (!error.isEmpty()) {
             qDebug() << "operation error";
-            try {
-                stopInThread();
-            } catch (...) {}
+            stopInThread();
         }
         {
             QMutexLocker lock(&state->mutex);
@@ -107,29 +106,25 @@ CameraOpenCv::OperationResult CameraOpenCv::startCamera(int id, int fps, QSize s
 {
     return runInCameraThread([this,id,fps,size]{
         stopInThread();
-#ifdef Q_OS_LINUX
-        // Negotiate the Arducam format and dimensions before streaming starts.
+        constexpr auto backend=cv::CAP_V4L2;
+        // Настройка формата arducam
         const auto pipeline=QStringLiteral(
             "v4l2src device=/dev/video%1 io-mode=mmap ! "
             "video/x-raw,format=GRAY8,width=%2,height=%3 ! videoconvert ! "
             "video/x-raw,format=BGR ! appsink drop=true max-buffers=1 sync=false")
             .arg(id).arg(size.width()).arg(size.height());
-        const bool configured=m_cap.open(pipeline.toStdString(),cv::CAP_GSTREAMER);
-        constexpr auto backend=cv::CAP_V4L2;
-#else
-        const bool configured=false;
-        constexpr auto backend=cv::CAP_ANY;
-#endif
-        if (!configured) {
-            if (!m_cap.open(id,backend)) {
-                emit captureError("Cannot open camera");
-                return false;
-            }
-            m_cap.set(cv::CAP_PROP_FRAME_WIDTH,size.width());
-            m_cap.set(cv::CAP_PROP_FRAME_HEIGHT,size.height());
-            m_cap.set(cv::CAP_PROP_FPS,fps);
-            m_cap.set(cv::CAP_PROP_BUFFERSIZE,1);
-        }
+        const bool configured=m_cap.open(pipeline.toStdString());
+        //if (!configured)
+//        {
+//            if (!m_cap.open(id,backend)) {
+//                emit captureError("Cannot open camera");
+//                return false;
+//            }
+//            m_cap.set(cv::CAP_PROP_FRAME_WIDTH,size.width());
+//            m_cap.set(cv::CAP_PROP_FRAME_HEIGHT,size.height());
+//            m_cap.set(cv::CAP_PROP_FPS,fps);
+//            m_cap.set(cv::CAP_PROP_BUFFERSIZE,1);
+//        }
         m_mode=Mode::Camera;
         startTimer(fps);
         return true;
@@ -185,8 +180,9 @@ void CameraOpenCv::captureCameraFrame()
             if (video) emit sourceFinished(); else emit captureError("Camera read failed");
             return;
         }
-        //const auto timestamp=WeildDetect::monotonicNs();
-        emit frameCaptured(image,/*timestamp*/0);
+        const auto timestampNs = std::chrono::duration_cast<std::chrono::nanoseconds>(
+            std::chrono::steady_clock::now().time_since_epoch()).count();
+        emit frameCaptured(image, timestampNs);
         if (isSignalConnected(QMetaMethod::fromSignal(&CameraOpenCv::frameCap))) emit frameCap(image.clone());
         ++m_frameCounter;
     }

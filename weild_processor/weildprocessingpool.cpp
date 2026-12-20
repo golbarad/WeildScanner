@@ -77,7 +77,7 @@ void WeildProcessingPool::sendResult()
         //отправляем захваченное изображение
         QMutexLocker lock(&m_mutex);
         m_sendingScheduled=false;
-        if (m_stopping || m_pending.image.empty() || index < 0) return;
+        if (m_stopping || m_pending.frames.empty() || index < 0) return;
         pending=std::move(m_pending); m_pending={};
     }
     // if ((WeildDetect::monotonicNs()-pending.timestamp)*1e-9 > m_parameters.maxResultAge) {
@@ -90,23 +90,26 @@ void WeildProcessingPool::sendResult()
     // Запускаем обработку
 //    QMetaObject::invokeMethod(processor,
 //        [processor,pending,p,c]{
-//            processor->processFrame(pending.image,pending.id,pending.timestamp,pending.generation,p,c);
+//            processor->processFrame(pending.frames,pending.id,pending.timestamp,pending.generation,p,c);
 //        },Qt::QueuedConnection);
     QTimer::singleShot(0, processor,
         [processor,pending,p,c]{
-            processor->processFrame(pending.image,pending.id,pending.timestamp,pending.generation,p,c);
+            processor->processFrame(pending.frames,pending.id,pending.timestamp,pending.generation,p,c);
         });
 }
 
 void WeildProcessingPool::submitFrame(const cv::Mat &image, qint64 timestamp)
-{    
+{
+    submitPair({image.clone(), {}, timestamp, 0});
+}
+
+void WeildProcessingPool::submitPair(const FrameSynchronizer::DualFrame &frames)
+{
     QMutexLocker lock(&m_mutex);
-    if (m_stopping) return;
-    // Если не обработали последний захваченный кадр - увеличим число дропов
-    if (!m_pending.image.empty())
+    if (m_stopping || frames.left_frame.empty()) return;
+    if (!m_pending.frames.empty())
         ++m_dropped;
-    // Копируем текущее изображение
-    m_pending={image.clone(),++m_nextFrame,m_generation,timestamp};
+    m_pending={frames,++m_nextFrame,m_generation,frames.leftTimestampNs};
     if (!m_sendingScheduled) {
         m_sendingScheduled=true;
         //QMetaObject::invokeMethod(this,[this]{sendResult();},Qt::QueuedConnection);
