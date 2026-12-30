@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Linux: Qt 6 build + test",
+      "type": "shell",
+      "command": "cmake --preset linux-qt6 && cmake --build --preset linux-qt6 && ctest --preset linux-qt6",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Linux: Qt 5 build + test",
+      "type": "shell",
+      "command": "cmake --preset linux-qt5 && cmake --build --preset linux-qt5 && ctest --preset linux-qt5",
+      "group": "build",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Jetson: check SSH and Docker",
+      "type": "process",
+      "command": "bash",
+      "args": ["scripts/jetson.sh", "check", "${input:jetson}"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Jetson: build and deploy over SSH",
+      "type": "process",
+      "command": "bash",
+      "args": ["scripts/jetson.sh", "deploy", "${input:jetson}", "${input:qt}"],
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    { "id": "jetson", "type": "promptString", "description": "Jetson SSH (user@host)" },
+    { "id": "qt", "type": "pickString", "description": "Qt", "options": ["6", "5"] }
+  ]
+}

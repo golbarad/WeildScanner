@@ -1,0 +1,13 @@
+**
+!CMakeLists.txt
+!main.cpp
+!mainwindow.cpp
+!mainwindow.h
+!mainwindow.ui
+!apcamera/*.h
+!apcamera/*.cpp
+!logger/*.h
+!logger/*.cpp
+!weild_processor/*.h
+!weild_processor/*.cpp
+!tests/*.cpp

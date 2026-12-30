@@ -1,5 +1,7 @@
 #include "weildprocessingpool.h"
 #include "weildrobotoutput.h"
+#include <QDebug>
+#include <iostream>
 #include <QMutexLocker>
 #include <QJsonDocument>
 #include <QJsonArray>

@@ -23,5 +23,14 @@ int main(int argc, char *argv[])
     }
     MainWindow w;
     w.show();
+    const auto quitOption = QStringLiteral("--quit-after-ms=");
+    for (const auto &arg : a.arguments()) {
+        if (arg.startsWith(quitOption)) {
+            bool ok = false;
+            const int ms = arg.mid(quitOption.size()).toInt(&ok);
+            if (!ok || ms < 0) return 2;
+            QTimer::singleShot(ms, &a, &QCoreApplication::quit);
+        }
+    }
     return QApplication::exec();
 }

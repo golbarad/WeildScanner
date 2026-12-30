@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <QElapsedTimer>
 #include <cmath>
+#include <iostream>
 #include <QtNumeric>
 #include <QTranslator>
 #include <stdexcept>

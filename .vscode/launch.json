@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Linux • Qt 6 • Synthetic (VNC)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/linux-qt6/WeildScanner",
+      "args": ["-platform", "vnc:size=1400x960:port=5900", "--synthetic"],
+      "cwd": "${workspaceFolder}",
+      "MIMode": "gdb",
+      "preLaunchTask": "Linux: Qt 6 build + test"
+    },
+    {
+      "name": "Linux • Qt 5 • Synthetic (VNC)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/linux-qt5/WeildScanner",
+      "args": ["-platform", "vnc:size=1400x960:port=5900", "--synthetic"],
+      "cwd": "${workspaceFolder}",
+      "MIMode": "gdb",
+      "preLaunchTask": "Linux: Qt 5 build + test"
+    }
+  ]
+}
