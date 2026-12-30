@@ -1,0 +1,24 @@
+# ninja log v6
+27	2340	8170013908475858	WeildScanner_autogen/timestamp	40e1fe1798fdb9e8
+2341	9268	8170013909778806	CMakeFiles/WeildScanner.dir/WeildScanner_autogen/mocs_compilation.cpp.obj	6a458303976db4d6
+2970	7625	8169995781302097	CMakeFiles/WeildScanner.dir/weild_processor/weildsynthetic.cpp.obj	19160abd5d5d168e
+27	2340	8170013908475858	WeildScanner_autogen/mocs_compilation.cpp	40e1fe1798fdb9e8
+27	2340	8170013908475858	J:/WorkProjects/LaserScaner/WeildScanner/build/Desktop_Qt_6_11_1_MinGW_64_bit-Release/WeildScanner_autogen/timestamp	40e1fe1798fdb9e8
+2918	8770	8169995780782140	CMakeFiles/WeildScanner.dir/main.cpp.obj	e4643ab5feb6e317
+27	2340	8170013908475858	J:/WorkProjects/LaserScaner/WeildScanner/build/Desktop_Qt_6_11_1_MinGW_64_bit-Release/WeildScanner_autogen/mocs_compilation.cpp	40e1fe1798fdb9e8
+1698	8130	8169091154641804	CMakeFiles/WeildScanner.dir/appstructs.cpp.obj	178ac403bacd1abe
+2984	9052	8169995781442092	CMakeFiles/WeildScanner.dir/weild_processor/weildprocessingpool.cpp.obj	6c59505de08bd6f1
+2347	9535	8170013909830977	CMakeFiles/WeildScanner.dir/mainwindow.cpp.obj	b107cfc992ed8b61
+2352	8565	8170013909874456	CMakeFiles/WeildScanner.dir/apcamera/easyimageview.cpp.obj	59b626b520dfb7a0
+2938	8012	8169995780987382	CMakeFiles/WeildScanner.dir/weild_processor/weildprofileview.cpp.obj	5c8fc01c4f499123
+16	1165	8170033818801314	build.ninja	9af388b2a5b01a16
+2957	7819	8169995781172100	CMakeFiles/WeildScanner.dir/weild_processor/weildparameters.cpp.obj	1509f078da4bd7c2
+2951	8805	8169995781107401	CMakeFiles/WeildScanner.dir/weild_processor/weilddetect.cpp.obj	3218e4904253b719
+2963	7592	8169995781232087	CMakeFiles/WeildScanner.dir/weild_processor/weildtracker.cpp.obj	a3a5212452e49a37
+2976	7814	8169995781362098	CMakeFiles/WeildScanner.dir/weild_processor/frameweildprocessing.cpp.obj	bd96d5296116e2b8
+13449	15387	8169125678778055	CMakeFiles/WeildScanner.dir/apcamera/camerals2.cpp.obj	d12ff3bebe77ae12
+2993	7998	8169995781532105	CMakeFiles/WeildScanner.dir/weild_processor/weildrobotoutput.cpp.obj	adee71d24ffb75c6
+3001	8462	8169995781612098	CMakeFiles/WeildScanner.dir/apcamera/cameraopencv.cpp.obj	e79e3cead18d823
+14693	17262	8169091284584469	CMakeFiles/WeildScanner.dir/logger/logger.cpp.obj	5fbcfcf6f402e04c
+9535	9881	8170013981715275	WeildScanner.exe	550ec92130a6aa1c
+2944	5908	8169995781047376	CMakeFiles/WeildScanner.dir/weild_processor/framesynchronizer.cpp.obj	422b150befff74db

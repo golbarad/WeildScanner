@@ -1,7 +1,6 @@
 #include "weildprocessingpool.h"
 #include "weildrobotoutput.h"
-#include <QDebug>
-#include <iostream>
+#include "apcamera/queuedcall.h"
 #include <QMutexLocker>
 #include <QJsonDocument>
 #include <QJsonArray>
@@ -39,11 +38,9 @@ WeildProcessingPool::~WeildProcessingPool()
 bool WeildProcessingPool::configure(const WeildDetect::Parameters &p,
     const WeildDetect::Calibration &c, QString *error)
 {
-    qDebug() << " gtkhjjjkrth56jkotyjk "  << m_parameters.maxSaturatedWidth;
     Q_ASSERT(QThread::currentThread()==thread());
     if (!p.valid(error) || (!c.cameraMatrix.empty() && !c.valid(error))) return false;
     m_parameters=p; m_calibration=c.clone();
-    std::cout << " s "  << m_parameters.maxSaturatedWidth;
     reset();
     return true;
 }
@@ -79,7 +76,7 @@ void WeildProcessingPool::sendResult()
         //отправляем захваченное изображение
         QMutexLocker lock(&m_mutex);
         m_sendingScheduled=false;
-        if (m_stopping || m_pending.image.empty() || index < 0) return;
+        if (m_stopping || m_pending.frames.empty() || index < 0) return;
         pending=std::move(m_pending); m_pending={};
     }
     // if ((WeildDetect::monotonicNs()-pending.timestamp)*1e-9 > m_parameters.maxResultAge) {
@@ -90,24 +87,25 @@ void WeildProcessingPool::sendResult()
     const auto c=m_calibration.clone();
     auto *processor=w.processor;
     // Запускаем обработку
-    QMetaObject::invokeMethod(processor,
-        [processor,pending,p,c]{
-            processor->processFrame(pending.image,pending.id,pending.timestamp,pending.generation,p,c);
-        },Qt::QueuedConnection);
+    postToThread(processor,[processor,pending,p,c]{
+        processor->processFrame(pending.frames,pending.id,pending.timestamp,pending.generation,p,c);
+    });
 }
 
-void WeildProcessingPool::submitFrame(const cv::Mat &image, qint64 timestamp)
-{    
+void WeildProcessingPool::submitFrame(const cv::Mat &image, qint64 timestampNs)
+{
+    submitPair({image.clone(), {}, timestampNs / 1'000'000, 0});
+}
+
+void WeildProcessingPool::submitPair(const FrameSynchronizer::DualFrame &frames)
+{
     QMutexLocker lock(&m_mutex);
-    if (m_stopping) return;
-    // Если не обработали последний захваченный кадр - увеличим число дропов
-    if (!m_pending.image.empty())
+    if (m_stopping || frames.left_frame.empty()) return;
+    if (!m_pending.frames.empty())
         ++m_dropped;
-    // Копируем текущее изображение
-    m_pending={image.clone(),++m_nextFrame,m_generation,timestamp};
+    m_pending={frames,++m_nextFrame,m_generation,frames.leftTimestampMs * 1'000'000};
     if (!m_sendingScheduled) {
-        m_sendingScheduled=true;
-        QMetaObject::invokeMethod(this,[this]{sendResult();},Qt::QueuedConnection);
+        m_sendingScheduled=postToThread(this,[this]{sendResult();});
     }
 }
 

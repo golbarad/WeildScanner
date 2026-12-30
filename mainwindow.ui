@@ -166,10 +166,6 @@
     <property name="title">
      <string>Camera</string>
     </property>
-    <addaction name="actionCamera0"/>
-    <addaction name="actionCamera1"/>
-    <addaction name="actionCamera2"/>
-    <addaction name="actionCamera3"/>
    </widget>
    <widget class="QMenu" name="menuCalibration">
     <property name="title">
@@ -182,38 +178,6 @@
    <addaction name="menuCalibration"/>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
-  <action name="actionCamera0">
-   <property name="checkable">
-    <bool>true</bool>
-   </property>
-   <property name="text">
-    <string>Camera0</string>
-   </property>
-  </action>
-  <action name="actionCamera1">
-   <property name="checkable">
-    <bool>true</bool>
-   </property>
-   <property name="text">
-    <string>Camera1</string>
-   </property>
-  </action>
-  <action name="actionCamera2">
-   <property name="checkable">
-    <bool>true</bool>
-   </property>
-   <property name="text">
-    <string>Camera2</string>
-   </property>
-  </action>
-  <action name="actionCamera3">
-   <property name="checkable">
-    <bool>true</bool>
-   </property>
-   <property name="text">
-    <string>Camera3</string>
-   </property>
-  </action>
   <action name="actionZero_Position_mode">
    <property name="text">
     <string>Zero Position mode</string>

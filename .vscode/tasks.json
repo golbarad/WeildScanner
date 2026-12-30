@@ -16,6 +16,42 @@
       "problemMatcher": "$gcc"
     },
     {
+      "label": "Jetson: build ARM64 binary on host (Docker Desktop)",
+      "type": "process",
+      "command": "docker",
+      "args": [
+        "buildx", "build", "--platform", "linux/arm64",
+        "-f", ".devcontainer/Dockerfile.jetson", "--target", "binary",
+        "--output", "type=local,dest=build/jetson-arm64", "."
+      ],
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Jetson: build, deploy and run with cameras",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Jetson: build ARM64 binary on host (Docker Desktop)",
+        "Jetson: deploy ARM64 binary over SSH"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Jetson: deploy ARM64 binary over SSH",
+      "type": "process",
+      "command": "bash",
+      "windows": { "command": "${env:ProgramFiles}\\Git\\bin\\bash.exe" },
+      "args": ["scripts/jetson-native.sh", "deploy", "${input:jetson}", "${input:jetsonInstallDir}"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Jetson: start with cameras over SSH",
+      "type": "process",
+      "command": "bash",
+      "windows": { "command": "${env:ProgramFiles}\\Git\\bin\\bash.exe" },
+      "args": ["scripts/jetson-native.sh", "start", "${input:jetson}", "${input:jetsonInstallDir}"],
+      "problemMatcher": []
+    },
+    {
       "label": "Jetson: check SSH and Docker",
       "type": "process",
       "command": "bash",
@@ -31,7 +67,13 @@
     }
   ],
   "inputs": [
-    { "id": "jetson", "type": "promptString", "description": "Jetson SSH (user@host)" },
+    { "id": "jetson", "type": "promptString", "description": "Jetson SSH (user@host)", "default": "jetson@jetson-desktop" },
+    {
+      "id": "jetsonInstallDir",
+      "type": "promptString",
+      "description": "Каталог на Jetson относительно домашней папки пользователя SSH или абсолютный путь",
+      "default": "/home/jetson/WorkProjects/LaserScan/Release"
+    },
     { "id": "qt", "type": "pickString", "description": "Qt", "options": ["6", "5"] }
   ]
 }

@@ -1,0 +1,4 @@
+********* Start testing of CameraLS2Tests *********
+Config: Using QtTest library 6.11.1, Qt 6.11.1 (x86_64-little_endian-llp64 shared (dynamic) release build; by GCC 13.1.0), windows 11
+PASS   : CameraLS2Tests::initTestCase()
+PASS   : CameraLS2Tests::rejectsUnsupportedSource()

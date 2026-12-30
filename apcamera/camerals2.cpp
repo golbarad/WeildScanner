@@ -1,4 +1,5 @@
 #include "camerals2.h"
+#include "queuedcall.h"
 
 #include <QBitArray>
 #include <QElapsedTimer>
@@ -149,10 +150,10 @@ private:
         scheduleNextFrame();
         // Keep at most one frame queued to the owner thread.
         if (m_camera->m_framePending.exchange(true)) return;
-        QMetaObject::invokeMethod(m_camera, [camera = m_camera, generation = m_generation, image, timestampNs] {
+        postToThread(m_camera, [camera = m_camera, generation = m_generation, image, timestampNs] {
             camera->m_framePending.store(false);
             if (camera->m_generation == generation) emit camera->frameCaptured(image, timestampNs);
-        }, Qt::QueuedConnection);
+        });
     }
 
     void requestTimedOut()
@@ -182,9 +183,9 @@ private:
 
     void postError(const QString &error)
     {
-        QMetaObject::invokeMethod(m_camera, [camera = m_camera, generation = m_generation, error] {
+        postToThread(m_camera, [camera = m_camera, generation = m_generation, error] {
             if (camera->m_generation == generation) emit camera->captureError(error);
-        }, Qt::QueuedConnection);
+        });
     }
 
     CameraLS2 *const m_camera;
@@ -235,10 +236,10 @@ ICamera::OperationResult CameraLS2::start(const Source &source)
         return OperationResult::Failed;
     }
 
-    const bool queued = QMetaObject::invokeMethod(m_worker,
+    const bool queued = postToThread(m_worker,
         [worker = m_worker, address, config = *network, generation = ++m_generation] {
             worker->start(address, config.fps, config.port, config.timeoutMs, generation);
-        }, Qt::QueuedConnection);
+        });
     return queued ? OperationResult::Pending : OperationResult::Failed;
 }
 
@@ -246,6 +247,6 @@ ICamera::OperationResult CameraLS2::stopCamera()
 {
     if (QThread::currentThread() != thread()) return OperationResult::WrongThread;
     ++m_generation;
-    const bool queued = QMetaObject::invokeMethod(m_worker, [worker = m_worker] { worker->stop(); }, Qt::QueuedConnection);
+    const bool queued = postToThread(m_worker, [worker = m_worker] { worker->stop(); });
     return queued ? OperationResult::Pending : OperationResult::Failed;
 }
