@@ -75,7 +75,7 @@ private:
     {
         // Replies have no request ID. A new source port isolates delayed rows
         // from previous requests, including frames that timed out.
-        if (!m_socket->bind(QHostAddress::AnyIPv4, 0)) {
+        if (!m_socket->bind(QHostAddress(QHostAddress::AnyIPv4), 0)) {
             postError(CameraLS2::tr("LS2D: could not bind UDP socket: %1").arg(m_socket->errorString()));
             finishRequest();
             return;

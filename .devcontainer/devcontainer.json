@@ -1,0 +1,32 @@
+{
+  "name": "WeildScanner • Ubuntu 24.04 • Qt 5 / 6",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "..",
+    "target": "dev"
+  },
+  "remoteUser": "ubuntu",
+  "forwardPorts": [5900],
+  "portsAttributes": {
+    "5900": { "label": "Qt VNC", "onAutoForward": "silent" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "theqtcompany.qt-core",
+        "theqtcompany.qt-cpp"
+      ],
+      "settings": {
+        "cmake.useCMakePresets": "always",
+        "cmake.configureOnOpen": true,
+        "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+        "qt-core.additionalQtPaths": [
+          "/usr/lib/qt5/bin/qmake",
+          "/usr/lib/qt6/bin/qmake6"
+        ]
+      }
+    }
+  }
+}

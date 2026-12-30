@@ -8,7 +8,6 @@
 #include <QWidget>
 #include <QPainter>
 #include <QElapsedTimer>
-#include "appstructs.h"
 #include "weild_processor/weilddetect.h"
 #include <opencv2/opencv.hpp>
 

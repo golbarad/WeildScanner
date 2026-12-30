@@ -121,8 +121,8 @@ void EasyImageView::paintEvent(QPaintEvent */*event*/)
     // Рисуем изображение с каждой камеры
     const QRect leftRect = drawFrame(painter, m_leftFrame.image, leftBounds);
     const QRect rightRect = drawFrame(painter, m_rightFrame.image, rightBounds);
+    // The current detector returns landmarks in the left image only.
     if (!leftRect.isEmpty()) drawOverlay(m_leftFrame, painter, leftRect);
-    if (!leftRect.isEmpty()) drawOverlay(m_rightFrame, painter, rightRect);
 
     painter.setFont(QFont("monospace", 11));
     painter.setPen(qRgb(0, 196, 0));

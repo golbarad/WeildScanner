@@ -11,8 +11,17 @@ if(NOT OpenCV_DIR AND EXISTS "J:/cv-qt/opencv_5.0.0/build/install/OpenCVConfig.c
     set(OpenCV_DIR "J:/cv-qt/opencv_5.0.0/build/install" CACHE PATH "OpenCV package directory")
 endif()
 find_package(OpenCV REQUIRED)
-find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Network)
+set(WEILD_QT_MAJOR "auto" CACHE STRING "Qt major version (auto, 5 or 6)")
+set_property(CACHE WEILD_QT_MAJOR PROPERTY STRINGS auto 5 6)
+if(WEILD_QT_MAJOR STREQUAL "auto")
+    find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Network)
+elseif(WEILD_QT_MAJOR MATCHES "^[56]$")
+    set(QT_VERSION_MAJOR "${WEILD_QT_MAJOR}")
+else()
+    message(FATAL_ERROR "WEILD_QT_MAJOR must be auto, 5 or 6")
+endif()
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Network)
+message(STATUS "WeildScanner: Qt ${QT_VERSION_MAJOR}, OpenCV ${OpenCV_VERSION}")
 get_filename_component(PARENT_DIR "${CMAKE_SOURCE_DIR}" DIRECTORY)
 add_compile_definitions(OPENCV_LINK_AS_SHARED NOMINMAX
     PATH_NAME_CAMERA_PARAMS_FILE="${PARENT_DIR}/settings/camera.xml"
@@ -31,7 +40,7 @@ add_compile_definitions(OPENCV_LINK_AS_SHARED NOMINMAX
 # target_link_libraries(weild_module PUBLIC Qt${QT_VERSION_MAJOR}::Widgets ${OpenCV_LIBS})
 
 set(PROJECT_SOURCES
-    main.cpp mainwindow.cpp mainwindow.h mainwindow.ui appstructs.cpp appstructs.h
+    main.cpp mainwindow.cpp mainwindow.h mainwindow.ui
     apcamera/easyimageview.cpp apcamera/easyimageview.h
     weild_processor/weildprofileview.cpp weild_processor/weildprofileview.h
     weild_processor/framesynchronizer.h weild_processor/framesynchronizer.cpp
@@ -44,6 +53,12 @@ set(PROJECT_SOURCES
     apcamera/icamera.h apcamera/cameraopencv.h apcamera/cameraopencv.cpp
     apcamera/camerals2.h apcamera/camerals2.cpp
     logger/logger.cpp logger/logger.h)
+
+# Legacy Windows marker/face helpers are independent of the scanner and use
+# windows.h and cv::aruco::ArucoDetector (unavailable in Ubuntu OpenCV 4.6).
+if(WIN32)
+    list(APPEND PROJECT_SOURCES appstructs.cpp appstructs.h)
+endif()
 
 if(QT_VERSION_MAJOR EQUAL 6)
     qt_add_executable(WeildScanner MANUAL_FINALIZATION ${PROJECT_SOURCES})
@@ -83,6 +98,8 @@ if(BUILD_OVERLAY_TESTS)
     target_link_libraries(dualframe_tests PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Test opencv_calib3d)
     add_test(NAME dualframe_overlay COMMAND dualframe_tests -platform offscreen)
     set_tests_properties(dualframe_overlay PROPERTIES TIMEOUT 20)
+    add_test(NAME scanner_smoke COMMAND WeildScanner -platform offscreen --synthetic --smoke --quit-after-ms=1000)
+    set_tests_properties(scanner_smoke PROPERTIES TIMEOUT 20)
 endif()
 
 option(BUILD_LS2_TESTS "Build the LS2D UDP loopback tests" OFF)

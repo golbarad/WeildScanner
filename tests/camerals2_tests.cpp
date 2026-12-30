@@ -49,8 +49,8 @@ private slots:
         QFETCH(int, rowOffset);
         QUdpSocket sensor;
         QUdpSocket foreign;
-        QVERIFY(sensor.bind(QHostAddress::LocalHost, 0));
-        QVERIFY(foreign.bind(QHostAddress::LocalHost, 0));
+        QVERIFY(sensor.bind(QHostAddress(QHostAddress::LocalHost), 0));
+        QVERIFY(foreign.bind(QHostAddress(QHostAddress::LocalHost), 0));
         connect(&sensor, &QUdpSocket::readyRead, this, [&] {
             while (sensor.hasPendingDatagrams()) {
                 const auto request = sensor.receiveDatagram();
@@ -92,7 +92,7 @@ private slots:
     void recoversAfterIncompleteFrame()
     {
         QUdpSocket sensor;
-        QVERIFY(sensor.bind(QHostAddress::LocalHost, 0));
+        QVERIFY(sensor.bind(QHostAddress(QHostAddress::LocalHost), 0));
         QNetworkDatagram timedOutRequest;
         int requests = 0;
         connect(&sensor, &QUdpSocket::readyRead, this, [&] {

@@ -1,0 +1,38 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "linux",
+      "hidden": true,
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" },
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "BUILD_OVERLAY_TESTS": "ON",
+        "BUILD_LS2_TESTS": "ON"
+      }
+    },
+    {
+      "name": "linux-qt6",
+      "inherits": "linux",
+      "displayName": "Linux • Qt 6 Debug",
+      "cacheVariables": { "WEILD_QT_MAJOR": "6" }
+    },
+    {
+      "name": "linux-qt5",
+      "inherits": "linux",
+      "displayName": "Linux • Qt 5 Debug",
+      "cacheVariables": { "WEILD_QT_MAJOR": "5" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "linux-qt6", "configurePreset": "linux-qt6", "jobs": 2 },
+    { "name": "linux-qt5", "configurePreset": "linux-qt5", "jobs": 2 }
+  ],
+  "testPresets": [
+    { "name": "linux-qt6", "configurePreset": "linux-qt6", "output": { "outputOnFailure": true } },
+    { "name": "linux-qt5", "configurePreset": "linux-qt5", "output": { "outputOnFailure": true } }
+  ]
+}
