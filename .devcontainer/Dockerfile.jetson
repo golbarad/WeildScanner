@@ -1,0 +1,56 @@
+# Build on an x86-64 PC. The exported executable runs directly on L4T R32.
+FROM ubuntu:18.04 AS bionic
+RUN apt-get -o Acquire::Retries=3 update \
+    && DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
+        qtbase5-dev fonts-dejavu-core \
+    && rm -rf /var/lib/apt/lists/*
+
+FROM --platform=$BUILDPLATFORM ubuntu:18.04 AS compiler
+RUN apt-get -o Acquire::Retries=3 update \
+    && DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 install -y --no-install-recommends \
+        ca-certificates curl g++-aarch64-linux-gnu ninja-build qtbase5-dev \
+    && rm -rf /var/lib/apt/lists/*
+RUN curl -fsSL --retry 3 https://github.com/Kitware/CMake/releases/download/v3.24.4/cmake-3.24.4-linux-x86_64.tar.gz -o /tmp/cmake.tgz \
+    && tar -xzf /tmp/cmake.tgz -C /usr/local --strip-components=1 && rm /tmp/cmake.tgz
+
+FROM compiler AS opencv
+ARG OPENCV_VERSION=4.14.0
+RUN curl -fsSL --retry 3 "https://codeload.github.com/opencv/opencv/tar.gz/refs/tags/${OPENCV_VERSION}" -o /tmp/opencv.tgz \
+    && mkdir /opencv && tar -xzf /tmp/opencv.tgz -C /opencv --strip-components=1 && rm /tmp/opencv.tgz
+ARG OPENCV_JOBS=6
+RUN cmake -S /opencv -B /tmp/cv -G Ninja \
+        -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=aarch64 \
+        -DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc -DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++ \
+        -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/opencv \
+        -DBUILD_LIST=core,imgproc,calib3d,videoio -DBUILD_SHARED_LIBS=ON \
+        -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF -DBUILD_EXAMPLES=OFF -DBUILD_opencv_apps=OFF \
+        -DWITH_V4L=ON -DWITH_FFMPEG=OFF -DWITH_GSTREAMER=OFF -DWITH_GTK=OFF -DWITH_QT=OFF \
+        -DWITH_IPP=OFF -DWITH_OPENCL=OFF -DWITH_LAPACK=OFF -DWITH_EIGEN=OFF \
+        -DWITH_TIFF=OFF -DWITH_OPENEXR=OFF -DWITH_JASPER=OFF -DWITH_OPENJPEG=OFF \
+        -DWITH_WEBP=OFF -DWITH_JPEG=OFF -DWITH_PNG=OFF -DBUILD_ZLIB=ON \
+    && cmake --build /tmp/cv --parallel "${OPENCV_JOBS}" && cmake --install /tmp/cv
+
+FROM compiler AS build
+COPY --from=bionic /lib/aarch64-linux-gnu/ /lib/aarch64-linux-gnu/
+COPY --from=bionic /usr/lib/aarch64-linux-gnu/ /usr/lib/aarch64-linux-gnu/
+COPY --from=bionic /usr/include/aarch64-linux-gnu/ /usr/include/aarch64-linux-gnu/
+COPY --from=opencv /opt/opencv/ /opt/opencv/
+WORKDIR /src
+COPY . .
+RUN cmake -S . -B /tmp/app -G Ninja -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=aarch64 \
+        -DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++ -DCMAKE_BUILD_TYPE=Release \
+        -DWEILD_QT_MAJOR=5 -DQt5_DIR=/usr/lib/aarch64-linux-gnu/cmake/Qt5 \
+        -DOpenCV_DIR=/opt/opencv/lib/cmake/opencv4 \
+    && cmake --build /tmp/app --parallel 4 \
+    && cmake --install /tmp/app --prefix /opt/scanner --strip \
+    && aarch64-linux-gnu-readelf -h -d -V /opt/scanner/bin/WeildScanner
+
+FROM bionic AS smoke
+COPY --from=opencv /opt/opencv/lib/libopencv_*.so* /usr/local/lib/
+COPY --from=build /opt/scanner/bin/WeildScanner /usr/local/bin/
+RUN test "$(dpkg --print-architecture)" = arm64 && ldconfig \
+    && QT_SELECT=qt5 qmake -v \
+    && LD_BIND_NOW=1 timeout 60s WeildScanner -platform offscreen --synthetic --smoke --quit-after-ms=1500
+
+FROM scratch AS binary
+COPY --from=smoke /usr/local/bin/WeildScanner /WeildScanner

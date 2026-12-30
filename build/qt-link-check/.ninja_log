@@ -1,0 +1,21 @@
+# ninja log v5
+70	4131	8137880497610648	WeildScanner_autogen/timestamp	54138609814f4c86
+70	4131	8137880497610648	WeildScanner_autogen/mocs_compilation.cpp	54138609814f4c86
+70	4131	8137880497610648	J:/WorkProjects/LaserScaner/WeildScanner/build/qt-link-check/WeildScanner_autogen/timestamp	54138609814f4c86
+70	4131	8137880497610648	J:/WorkProjects/LaserScaner/WeildScanner/build/qt-link-check/WeildScanner_autogen/mocs_compilation.cpp	54138609814f4c86
+4142	8274	8137880541087658	CMakeFiles/WeildScanner.dir/main.cpp.obj	fcba69ed45541b8d
+4132	11730	8137880575637969	CMakeFiles/WeildScanner.dir/WeildScanner_autogen/mocs_compilation.cpp.obj	ab579c491b8248ee
+4155	11804	8137880576391578	CMakeFiles/WeildScanner.dir/appstructs.cpp.obj	2aa56f4f3af5fb38
+4148	12077	8137880579102944	CMakeFiles/WeildScanner.dir/mainwindow.cpp.obj	b4778252ce9e762a
+8278	15150	8137880609828316	CMakeFiles/WeildScanner.dir/apcamera/easyimageview.cpp.obj	f9248537b46f82d3
+11732	15183	8137880610165425	CMakeFiles/WeildScanner.dir/apcamera/weildprofileview.cpp.obj	14962d1d6ea4a547
+12077	15355	8137880611896499	CMakeFiles/WeildScanner.dir/apcamera/weildparameters.cpp.obj	968d874460514ca5
+11805	15716	8137880615491621	CMakeFiles/WeildScanner.dir/apcamera/weilddetect.cpp.obj	6d8d8b5cb5dcbc3c
+15150	18063	8137880638976981	CMakeFiles/WeildScanner.dir/apcamera/weildtracker.cpp.obj	f0aa4791c16615ba
+15183	18070	8137880639020206	CMakeFiles/WeildScanner.dir/apcamera/weildsynthetic.cpp.obj	aaec329bac441252
+15355	18314	8137880641482315	CMakeFiles/WeildScanner.dir/apcamera/frameweildprocessing.cpp.obj	21480c17a18ea429
+15716	19755	8137880655887056	CMakeFiles/WeildScanner.dir/apcamera/weildprocessingpool.cpp.obj	3135fec9eeada541
+18063	21770	8137880676006369	CMakeFiles/WeildScanner.dir/apcamera/weildrobotoutput.cpp.obj	1426c4cc83cbdcd0
+18314	22138	8137880679710237	CMakeFiles/WeildScanner.dir/logger/logger.cpp.obj	a2c579ff8e66852e
+18070	23896	8137880697131671	CMakeFiles/WeildScanner.dir/apcamera/cameraopencv.cpp.obj	309f1b0f5513ba79
+23897	28553	8137880702616125	WeildScanner.exe	441fabfdd6c24840

@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.16)
+project(ButtonCheck LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTOUIC ON)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Test)
+find_package(OpenCV REQUIRED)
+get_filename_component(ROOT "../.." ABSOLUTE BASE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+file(GLOB WORKERS "${ROOT}/weild_processor/*.cpp")
+add_executable(button_check main.cpp ${ROOT}/mainwindow.cpp ${ROOT}/mainwindow.h
+    ${ROOT}/mainwindow.ui ${ROOT}/appstructs.cpp ${ROOT}/apcamera/easyimageview.cpp
+    ${ROOT}/apcamera/cameraopencv.cpp ${ROOT}/logger/logger.cpp ${WORKERS})
+target_include_directories(button_check PRIVATE ${ROOT} ${ROOT}/apcamera ${ROOT}/logger ${OpenCV_INCLUDE_DIRS})
+target_compile_definitions(button_check PRIVATE NOMINMAX OPENCV_LINK_AS_SHARED)
+target_link_libraries(button_check PRIVATE Qt6::Widgets Qt6::Test ${OpenCV_LIBS})

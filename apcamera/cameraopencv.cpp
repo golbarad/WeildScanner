@@ -1,9 +1,11 @@
 #include "cameraopencv.h"
+#include "queuedcall.h"
 #include "weild_processor/weildsynthetic.h"
 #include <QMetaMethod>
 #include <QDebug>
 #include <algorithm>
 #include <cmath>
+#include <chrono>
 #include <exception>
 
 CameraOpenCv::CameraOpenCv(QObject *parent) : ICamera(nullptr)
@@ -47,7 +49,7 @@ CameraOpenCv::OperationResult CameraOpenCv::runInCameraThread(
 
     auto state=QSharedPointer<Completion>::create();
     QMutexLocker lock(&state->mutex);
-    QTimer::singleShot(0,this,[this,state,operation=std::move(operation)]{
+    const bool queued=postToThread(this,[this,state,operation=std::move(operation)]{
         bool success=false;
         QString error;
         try {
@@ -73,8 +75,12 @@ CameraOpenCv::OperationResult CameraOpenCv::runInCameraThread(
         if (!error.isEmpty()) emit captureError(error);
     });
 
+    if (!queued) return OperationResult::Failed;
     while (!state->done) {
-        if (!state->condition.wait(&state->mutex,deadline) && !state->done) {
+        const bool notified = deadline.isForever()
+            ? state->condition.wait(&state->mutex)
+            : state->condition.wait(&state->mutex, static_cast<unsigned long>(deadline.remainingTime()));
+        if (!notified && !state->done) {
             lock.unlock();
             emit captureError(QStringLiteral("Camera command timed out; it may still complete"));
             return OperationResult::Timeout;
@@ -104,16 +110,25 @@ CameraOpenCv::OperationResult CameraOpenCv::startCamera(int id, int fps, QSize s
 {
     return runInCameraThread([this,id,fps,size]{
         stopInThread();
-        if (!m_cap.open(id,cv::CAP_ANY)) {
-            emit captureError("Cannot open camera");
+#ifdef Q_OS_LINUX
+        constexpr auto backend = cv::CAP_V4L2;
+#else
+        constexpr auto backend = cv::CAP_ANY;
+#endif
+        if (!m_cap.open(id,backend)) {
+            emit captureError(tr("Не удалось открыть камеру %1").arg(id));
             return false;
         }
+#ifdef Q_OS_LINUX
+        // Монохромные Arducam на Jetson.
+        m_cap.set(cv::CAP_PROP_FOURCC,cv::VideoWriter::fourcc('G','R','E','Y'));
+#endif
         m_cap.set(cv::CAP_PROP_FRAME_WIDTH,size.width());
         m_cap.set(cv::CAP_PROP_FRAME_HEIGHT,size.height());
-        m_cap.set(cv::CAP_PROP_FPS,fps);
+        if (!m_cap.set(cv::CAP_PROP_FPS,fps))
+            qInfo() << "Camera" << id << "uses driver FPS, requested" << fps;
         m_cap.set(cv::CAP_PROP_BUFFERSIZE,1);
         m_mode=Mode::Camera;
-        const double sourceFps=m_cap.get(cv::CAP_PROP_FPS);
         startTimer(fps);
         return true;
     });
@@ -168,8 +183,9 @@ void CameraOpenCv::captureCameraFrame()
             if (video) emit sourceFinished(); else emit captureError("Camera read failed");
             return;
         }
-        //const auto timestamp=WeildDetect::monotonicNs();
-        emit frameCaptured(image,/*timestamp*/0);
+        const auto timestampNs = std::chrono::duration_cast<std::chrono::nanoseconds>(
+            std::chrono::steady_clock::now().time_since_epoch()).count();
+        emit frameCaptured(image,timestampNs);
         if (isSignalConnected(QMetaMethod::fromSignal(&CameraOpenCv::frameCap))) emit frameCap(image.clone());
         ++m_frameCounter;
     }

@@ -16,33 +16,30 @@ QRect drawFrame(QPainter &painter, const QImage &image, const QRect &bounds)
 
 EasyImageView::EasyImageView(QWidget *parent) : QWidget(parent)
 {
-
     m_fps = 0;
     m_tmFps.restart();
 }
-
-void EasyImageView::updateImage(cv::Mat mat)
+void EasyImageView::updateImage(const FrameSynchronizer::DualFrame &frames)
 {
-    WeildDetect::Result result;
-    // Клонируем кадры
-    result.overlay.left_frame = mat.clone();
-    result.overlay.right_frame = mat.clone();
-    updateResult(result);
+    Q_ASSERT(QThread::currentThread() == thread());
+    m_pendingFrames = frames;
+    m_laserPixels.clear();
+    m_landmarkPixels.clear();
+    m_detected = false;
     m_status.clear();
+    m_imageDirty = true;
+    update();
 }
 
 void EasyImageView::updateResult(const WeildDetect::Result &result)
 {
-    Q_ASSERT(QThread::currentThread() == thread());
-    m_pendingFrames = result.overlay;
+    updateImage(result.overlay);
     m_laserPixels = result.laserPixels;
     m_landmarkPixels = result.landmarkPixels;
     m_detected = result.detected;
     m_status = result.overlay.empty() ? QString() :
         (result.predicted ? QStringLiteral("PREDICTED") :
          result.detected ? QStringLiteral("MEASURED") : QStringLiteral("LOST / UNCALIBRATED"));
-    m_imageDirty = true;
-    update();
 }
 
 void EasyImageView::RenderFrame::setPixels(const cv::Mat &mat)
@@ -121,7 +118,6 @@ void EasyImageView::paintEvent(QPaintEvent */*event*/)
     // Рисуем изображение с каждой камеры
     const QRect leftRect = drawFrame(painter, m_leftFrame.image, leftBounds);
     const QRect rightRect = drawFrame(painter, m_rightFrame.image, rightBounds);
-    // The current detector returns landmarks in the left image only.
     if (!leftRect.isEmpty()) drawOverlay(m_leftFrame, painter, leftRect);
 
     painter.setFont(QFont("monospace", 11));

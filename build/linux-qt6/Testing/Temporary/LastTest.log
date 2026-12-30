@@ -1,0 +1,72 @@
+Start testing: Dec 29 20:52 UTC
+----------------------------------------------------------
+1/3 Testing: dualframe_overlay
+1/3 Test: dualframe_overlay
+Command: "/workspaces/WeildScanner/build/linux-qt6/dualframe_tests" "-platform" "offscreen"
+Directory: /workspaces/WeildScanner/build/linux-qt6
+"dualframe_overlay" start time: Dec 29 20:52 UTC
+Output:
+----------------------------------------------------------
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-ubuntu'
+********* Start testing of DualFrameTests *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : DualFrameTests::initTestCase()
+PASS   : DualFrameTests::detectorSharesUnmodifiedFrame()
+QDEBUG : DualFrameTests::poolPublishesAndClearsPair()  gtkhjjjkrth56jkotyjk  5
+ s 5PASS   : DualFrameTests::poolPublishesAndClearsPair()
+PASS   : DualFrameTests::viewRendersEachSide()
+PASS   : DualFrameTests::cleanupTestCase()
+Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 70ms
+********* Finished testing of DualFrameTests *********
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"dualframe_overlay" end time: Dec 29 20:52 UTC
+"dualframe_overlay" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/3 Testing: scanner_smoke
+2/3 Test: scanner_smoke
+Command: "/workspaces/WeildScanner/build/linux-qt6/WeildScanner" "-platform" "offscreen" "--synthetic" "--smoke" "--quit-after-ms=1000"
+Directory: /workspaces/WeildScanner/build/linux-qt6
+"scanner_smoke" start time: Dec 29 20:52 UTC
+Output:
+----------------------------------------------------------
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-ubuntu'
+ gtkhjjjkrth56jkotyjk  5
+ s 5
+<end of output>
+Test time =   1.10 sec
+----------------------------------------------------------
+Test Passed.
+"scanner_smoke" end time: Dec 29 20:52 UTC
+"scanner_smoke" time elapsed: 00:00:01
+----------------------------------------------------------
+
+3/3 Testing: camerals2_loopback
+3/3 Test: camerals2_loopback
+Command: "/workspaces/WeildScanner/build/linux-qt6/camerals2_tests"
+Directory: /workspaces/WeildScanner/build/linux-qt6
+"camerals2_loopback" start time: Dec 29 20:52 UTC
+Output:
+----------------------------------------------------------
+********* Start testing of CameraLS2Tests *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : CameraLS2Tests::initTestCase()
+PASS   : CameraLS2Tests::rejectsUnsupportedSource()
+PASS   : CameraLS2Tests::reassemblesFrame(sensor rows)
+PASS   : CameraLS2Tests::reassemblesFrame(subframe rows)
+PASS   : CameraLS2Tests::recoversAfterIncompleteFrame()
+PASS   : CameraLS2Tests::cleanupTestCase()
+Totals: 6 passed, 0 failed, 0 skipped, 0 blacklisted, 711ms
+********* Finished testing of CameraLS2Tests *********
+<end of output>
+Test time =   0.73 sec
+----------------------------------------------------------
+Test Passed.
+"camerals2_loopback" end time: Dec 29 20:52 UTC
+"camerals2_loopback" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 29 20:52 UTC

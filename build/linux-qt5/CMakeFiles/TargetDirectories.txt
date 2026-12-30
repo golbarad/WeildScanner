@@ -1,0 +1,16 @@
+/workspaces/WeildScanner/build/linux-qt5/CMakeFiles/WeildScanner.dir
+/workspaces/WeildScanner/build/linux-qt5/CMakeFiles/dualframe_tests.dir
+/workspaces/WeildScanner/build/linux-qt5/CMakeFiles/camerals2_tests.dir
+/workspaces/WeildScanner/build/linux-qt5/CMakeFiles/test.dir
+/workspaces/WeildScanner/build/linux-qt5/CMakeFiles/edit_cache.dir
+/workspaces/WeildScanner/build/linux-qt5/CMakeFiles/rebuild_cache.dir
+/workspaces/WeildScanner/build/linux-qt5/CMakeFiles/list_install_components.dir
+/workspaces/WeildScanner/build/linux-qt5/CMakeFiles/install.dir
+/workspaces/WeildScanner/build/linux-qt5/CMakeFiles/install/local.dir
+/workspaces/WeildScanner/build/linux-qt5/CMakeFiles/install/strip.dir
+/workspaces/WeildScanner/build/linux-qt5/CMakeFiles/WeildScanner_autogen_timestamp_deps.dir
+/workspaces/WeildScanner/build/linux-qt5/CMakeFiles/WeildScanner_autogen.dir
+/workspaces/WeildScanner/build/linux-qt5/CMakeFiles/dualframe_tests_autogen_timestamp_deps.dir
+/workspaces/WeildScanner/build/linux-qt5/CMakeFiles/dualframe_tests_autogen.dir
+/workspaces/WeildScanner/build/linux-qt5/CMakeFiles/camerals2_tests_autogen_timestamp_deps.dir
+/workspaces/WeildScanner/build/linux-qt5/CMakeFiles/camerals2_tests_autogen.dir

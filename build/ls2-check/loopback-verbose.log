@@ -1,0 +1,11 @@
+********* Start testing of CameraLS2Tests *********
+Config: Using QtTest library 6.11.1, Qt 6.11.1 (x86_64-little_endian-llp64 shared (dynamic) release build; by GCC 13.1.0), windows 11
+INFO   : CameraLS2Tests::initTestCase() entering
+PASS   : CameraLS2Tests::initTestCase()
+INFO   : CameraLS2Tests::reassemblesFrame() entering
+INFO   : CameraLS2Tests::reassemblesFrame(sensor rows) QVERIFY(sensor.bind(QHostAddress::LocalHost, 0))
+J:/WorkProjects/LaserScaner/WeildScanner/tests/camerals2_tests.cpp(52) : message location
+INFO   : CameraLS2Tests::reassemblesFrame(sensor rows) QVERIFY(foreign.bind(QHostAddress::LocalHost, 0))
+J:/WorkProjects/LaserScaner/WeildScanner/tests/camerals2_tests.cpp(53) : message location
+INFO   : CameraLS2Tests::reassemblesFrame(sensor rows) QCOMPARE(camera->start(ICamera::Network{QStringLiteral("127.0.0.1"), 1, sensor.localPort()}), ICamera::OperationResult::Pending)
+J:/WorkProjects/LaserScaner/WeildScanner/tests/camerals2_tests.cpp(76) : message location

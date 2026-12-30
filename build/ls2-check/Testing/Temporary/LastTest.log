@@ -1,0 +1,18 @@
+Start testing: Nov 21 00:13 RTZ 2 (????)
+----------------------------------------------------------
+1/1 Testing: camerals2_loopback
+1/1 Test: camerals2_loopback
+Command: "J:/WorkProjects/LaserScaner/WeildScanner/build/ls2-check/camerals2_tests.exe"
+Directory: J:/WorkProjects/LaserScaner/WeildScanner/build/ls2-check
+"camerals2_loopback" start time: Nov 21 00:13 RTZ 2 (????)
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =  20.01 sec
+----------------------------------------------------------
+Test Failed.
+"camerals2_loopback" end time: Nov 21 00:13 RTZ 2 (????)
+"camerals2_loopback" time elapsed: 00:00:20
+----------------------------------------------------------
+
+End testing: Nov 21 00:13 RTZ 2 (????)

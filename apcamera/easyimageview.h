@@ -22,7 +22,7 @@ signals:
 
 public slots:
     // Отображение фрейма
-    void updateImage(cv::Mat mat);
+    void updateImage(const FrameSynchronizer::DualFrame &frames);
     void updateResult(const WeildDetect::Result &result);
     //void updateFaces(QVector<FACE_INFO> *faces);
 

@@ -1,0 +1,19 @@
+Start testing: Nov 22 00:08 RTZ 2 (????)
+----------------------------------------------------------
+1/1 Testing: dualframe_overlay
+1/1 Test: dualframe_overlay
+Command: "J:/WorkProjects/LaserScaner/WeildScanner/build/qtcreator-config-check/dualframe_tests.exe" "-platform" "offscreen"
+Directory: J:/WorkProjects/LaserScaner/WeildScanner/build/qtcreator-config-check
+"dualframe_overlay" start time: Nov 22 00:08 RTZ 2 (????)
+Output:
+----------------------------------------------------------
+ s 5
+<end of output>
+Test time =   0.29 sec
+----------------------------------------------------------
+Test Passed.
+"dualframe_overlay" end time: Nov 22 00:08 RTZ 2 (????)
+"dualframe_overlay" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 22 00:08 RTZ 2 (????)

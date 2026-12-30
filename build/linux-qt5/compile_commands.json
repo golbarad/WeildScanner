@@ -1,0 +1,170 @@
+[
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -I/workspaces/WeildScanner/logger -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -g -std=gnu++17 -fPIC -o CMakeFiles/WeildScanner.dir/WeildScanner_autogen/mocs_compilation.cpp.o -c /workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/mocs_compilation.cpp",
+  "file": "/workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/mocs_compilation.cpp",
+  "output": "CMakeFiles/WeildScanner.dir/WeildScanner_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -I/workspaces/WeildScanner/logger -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -g -std=gnu++17 -fPIC -o CMakeFiles/WeildScanner.dir/main.cpp.o -c /workspaces/WeildScanner/main.cpp",
+  "file": "/workspaces/WeildScanner/main.cpp",
+  "output": "CMakeFiles/WeildScanner.dir/main.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -I/workspaces/WeildScanner/logger -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -g -std=gnu++17 -fPIC -o CMakeFiles/WeildScanner.dir/mainwindow.cpp.o -c /workspaces/WeildScanner/mainwindow.cpp",
+  "file": "/workspaces/WeildScanner/mainwindow.cpp",
+  "output": "CMakeFiles/WeildScanner.dir/mainwindow.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -I/workspaces/WeildScanner/logger -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -g -std=gnu++17 -fPIC -o CMakeFiles/WeildScanner.dir/apcamera/easyimageview.cpp.o -c /workspaces/WeildScanner/apcamera/easyimageview.cpp",
+  "file": "/workspaces/WeildScanner/apcamera/easyimageview.cpp",
+  "output": "CMakeFiles/WeildScanner.dir/apcamera/easyimageview.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -I/workspaces/WeildScanner/logger -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -g -std=gnu++17 -fPIC -o CMakeFiles/WeildScanner.dir/weild_processor/weildprofileview.cpp.o -c /workspaces/WeildScanner/weild_processor/weildprofileview.cpp",
+  "file": "/workspaces/WeildScanner/weild_processor/weildprofileview.cpp",
+  "output": "CMakeFiles/WeildScanner.dir/weild_processor/weildprofileview.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -I/workspaces/WeildScanner/logger -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -g -std=gnu++17 -fPIC -o CMakeFiles/WeildScanner.dir/weild_processor/framesynchronizer.cpp.o -c /workspaces/WeildScanner/weild_processor/framesynchronizer.cpp",
+  "file": "/workspaces/WeildScanner/weild_processor/framesynchronizer.cpp",
+  "output": "CMakeFiles/WeildScanner.dir/weild_processor/framesynchronizer.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -I/workspaces/WeildScanner/logger -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -g -std=gnu++17 -fPIC -o CMakeFiles/WeildScanner.dir/weild_processor/weilddetect.cpp.o -c /workspaces/WeildScanner/weild_processor/weilddetect.cpp",
+  "file": "/workspaces/WeildScanner/weild_processor/weilddetect.cpp",
+  "output": "CMakeFiles/WeildScanner.dir/weild_processor/weilddetect.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -I/workspaces/WeildScanner/logger -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -g -std=gnu++17 -fPIC -o CMakeFiles/WeildScanner.dir/weild_processor/weildparameters.cpp.o -c /workspaces/WeildScanner/weild_processor/weildparameters.cpp",
+  "file": "/workspaces/WeildScanner/weild_processor/weildparameters.cpp",
+  "output": "CMakeFiles/WeildScanner.dir/weild_processor/weildparameters.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -I/workspaces/WeildScanner/logger -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -g -std=gnu++17 -fPIC -o CMakeFiles/WeildScanner.dir/weild_processor/weildtracker.cpp.o -c /workspaces/WeildScanner/weild_processor/weildtracker.cpp",
+  "file": "/workspaces/WeildScanner/weild_processor/weildtracker.cpp",
+  "output": "CMakeFiles/WeildScanner.dir/weild_processor/weildtracker.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -I/workspaces/WeildScanner/logger -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -g -std=gnu++17 -fPIC -o CMakeFiles/WeildScanner.dir/weild_processor/weildsynthetic.cpp.o -c /workspaces/WeildScanner/weild_processor/weildsynthetic.cpp",
+  "file": "/workspaces/WeildScanner/weild_processor/weildsynthetic.cpp",
+  "output": "CMakeFiles/WeildScanner.dir/weild_processor/weildsynthetic.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -I/workspaces/WeildScanner/logger -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -g -std=gnu++17 -fPIC -o CMakeFiles/WeildScanner.dir/weild_processor/frameweildprocessing.cpp.o -c /workspaces/WeildScanner/weild_processor/frameweildprocessing.cpp",
+  "file": "/workspaces/WeildScanner/weild_processor/frameweildprocessing.cpp",
+  "output": "CMakeFiles/WeildScanner.dir/weild_processor/frameweildprocessing.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -I/workspaces/WeildScanner/logger -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -g -std=gnu++17 -fPIC -o CMakeFiles/WeildScanner.dir/weild_processor/weildprocessingpool.cpp.o -c /workspaces/WeildScanner/weild_processor/weildprocessingpool.cpp",
+  "file": "/workspaces/WeildScanner/weild_processor/weildprocessingpool.cpp",
+  "output": "CMakeFiles/WeildScanner.dir/weild_processor/weildprocessingpool.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -I/workspaces/WeildScanner/logger -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -g -std=gnu++17 -fPIC -o CMakeFiles/WeildScanner.dir/weild_processor/weildrobotoutput.cpp.o -c /workspaces/WeildScanner/weild_processor/weildrobotoutput.cpp",
+  "file": "/workspaces/WeildScanner/weild_processor/weildrobotoutput.cpp",
+  "output": "CMakeFiles/WeildScanner.dir/weild_processor/weildrobotoutput.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -I/workspaces/WeildScanner/logger -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -g -std=gnu++17 -fPIC -o CMakeFiles/WeildScanner.dir/apcamera/cameraopencv.cpp.o -c /workspaces/WeildScanner/apcamera/cameraopencv.cpp",
+  "file": "/workspaces/WeildScanner/apcamera/cameraopencv.cpp",
+  "output": "CMakeFiles/WeildScanner.dir/apcamera/cameraopencv.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -I/workspaces/WeildScanner/logger -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -g -std=gnu++17 -fPIC -o CMakeFiles/WeildScanner.dir/apcamera/camerals2.cpp.o -c /workspaces/WeildScanner/apcamera/camerals2.cpp",
+  "file": "/workspaces/WeildScanner/apcamera/camerals2.cpp",
+  "output": "CMakeFiles/WeildScanner.dir/apcamera/camerals2.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/WeildScanner_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -I/workspaces/WeildScanner/logger -isystem /usr/include/opencv4 -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -g -std=gnu++17 -fPIC -o CMakeFiles/WeildScanner.dir/logger/logger.cpp.o -c /workspaces/WeildScanner/logger/logger.cpp",
+  "file": "/workspaces/WeildScanner/logger/logger.cpp",
+  "output": "CMakeFiles/WeildScanner.dir/logger/logger.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/workspaces/WeildScanner/build/linux-qt5\\\" -DQT_TESTLIB_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/dualframe_tests_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtTest -isystem /usr/include/opencv4 -g -std=gnu++17 -fPIC -o CMakeFiles/dualframe_tests.dir/dualframe_tests_autogen/mocs_compilation.cpp.o -c /workspaces/WeildScanner/build/linux-qt5/dualframe_tests_autogen/mocs_compilation.cpp",
+  "file": "/workspaces/WeildScanner/build/linux-qt5/dualframe_tests_autogen/mocs_compilation.cpp",
+  "output": "CMakeFiles/dualframe_tests.dir/dualframe_tests_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/workspaces/WeildScanner/build/linux-qt5\\\" -DQT_TESTLIB_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/dualframe_tests_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtTest -isystem /usr/include/opencv4 -g -std=gnu++17 -fPIC -o CMakeFiles/dualframe_tests.dir/tests/dualframe_tests.cpp.o -c /workspaces/WeildScanner/tests/dualframe_tests.cpp",
+  "file": "/workspaces/WeildScanner/tests/dualframe_tests.cpp",
+  "output": "CMakeFiles/dualframe_tests.dir/tests/dualframe_tests.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/workspaces/WeildScanner/build/linux-qt5\\\" -DQT_TESTLIB_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/dualframe_tests_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtTest -isystem /usr/include/opencv4 -g -std=gnu++17 -fPIC -o CMakeFiles/dualframe_tests.dir/apcamera/easyimageview.cpp.o -c /workspaces/WeildScanner/apcamera/easyimageview.cpp",
+  "file": "/workspaces/WeildScanner/apcamera/easyimageview.cpp",
+  "output": "CMakeFiles/dualframe_tests.dir/apcamera/easyimageview.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/workspaces/WeildScanner/build/linux-qt5\\\" -DQT_TESTLIB_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/dualframe_tests_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtTest -isystem /usr/include/opencv4 -g -std=gnu++17 -fPIC -o CMakeFiles/dualframe_tests.dir/weild_processor/weilddetect.cpp.o -c /workspaces/WeildScanner/weild_processor/weilddetect.cpp",
+  "file": "/workspaces/WeildScanner/weild_processor/weilddetect.cpp",
+  "output": "CMakeFiles/dualframe_tests.dir/weild_processor/weilddetect.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/workspaces/WeildScanner/build/linux-qt5\\\" -DQT_TESTLIB_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/dualframe_tests_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtTest -isystem /usr/include/opencv4 -g -std=gnu++17 -fPIC -o CMakeFiles/dualframe_tests.dir/weild_processor/weildsynthetic.cpp.o -c /workspaces/WeildScanner/weild_processor/weildsynthetic.cpp",
+  "file": "/workspaces/WeildScanner/weild_processor/weildsynthetic.cpp",
+  "output": "CMakeFiles/dualframe_tests.dir/weild_processor/weildsynthetic.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/workspaces/WeildScanner/build/linux-qt5\\\" -DQT_TESTLIB_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/dualframe_tests_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtTest -isystem /usr/include/opencv4 -g -std=gnu++17 -fPIC -o CMakeFiles/dualframe_tests.dir/weild_processor/weildprocessingpool.cpp.o -c /workspaces/WeildScanner/weild_processor/weildprocessingpool.cpp",
+  "file": "/workspaces/WeildScanner/weild_processor/weildprocessingpool.cpp",
+  "output": "CMakeFiles/dualframe_tests.dir/weild_processor/weildprocessingpool.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/workspaces/WeildScanner/build/linux-qt5\\\" -DQT_TESTLIB_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/dualframe_tests_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtTest -isystem /usr/include/opencv4 -g -std=gnu++17 -fPIC -o CMakeFiles/dualframe_tests.dir/weild_processor/frameweildprocessing.cpp.o -c /workspaces/WeildScanner/weild_processor/frameweildprocessing.cpp",
+  "file": "/workspaces/WeildScanner/weild_processor/frameweildprocessing.cpp",
+  "output": "CMakeFiles/dualframe_tests.dir/weild_processor/frameweildprocessing.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/workspaces/WeildScanner/build/linux-qt5\\\" -DQT_TESTLIB_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/dualframe_tests_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtTest -isystem /usr/include/opencv4 -g -std=gnu++17 -fPIC -o CMakeFiles/dualframe_tests.dir/weild_processor/weildtracker.cpp.o -c /workspaces/WeildScanner/weild_processor/weildtracker.cpp",
+  "file": "/workspaces/WeildScanner/weild_processor/weildtracker.cpp",
+  "output": "CMakeFiles/dualframe_tests.dir/weild_processor/weildtracker.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/workspaces/WeildScanner/build/linux-qt5\\\" -DQT_TESTLIB_LIB -DQT_WIDGETS_LIB -I/workspaces/WeildScanner/build/linux-qt5/dualframe_tests_autogen/include -I/workspaces/WeildScanner -I/workspaces/WeildScanner/apcamera -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtTest -isystem /usr/include/opencv4 -g -std=gnu++17 -fPIC -o CMakeFiles/dualframe_tests.dir/weild_processor/weildrobotoutput.cpp.o -c /workspaces/WeildScanner/weild_processor/weildrobotoutput.cpp",
+  "file": "/workspaces/WeildScanner/weild_processor/weildrobotoutput.cpp",
+  "output": "CMakeFiles/dualframe_tests.dir/weild_processor/weildrobotoutput.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_NETWORK_LIB -DQT_TESTCASE_BUILDDIR=\\\"/workspaces/WeildScanner/build/linux-qt5\\\" -DQT_TESTLIB_LIB -I/workspaces/WeildScanner/build/linux-qt5/camerals2_tests_autogen/include -I/workspaces/WeildScanner -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtTest -isystem /usr/include/opencv4 -g -std=gnu++17 -fPIC -o CMakeFiles/camerals2_tests.dir/camerals2_tests_autogen/mocs_compilation.cpp.o -c /workspaces/WeildScanner/build/linux-qt5/camerals2_tests_autogen/mocs_compilation.cpp",
+  "file": "/workspaces/WeildScanner/build/linux-qt5/camerals2_tests_autogen/mocs_compilation.cpp",
+  "output": "CMakeFiles/camerals2_tests.dir/camerals2_tests_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_NETWORK_LIB -DQT_TESTCASE_BUILDDIR=\\\"/workspaces/WeildScanner/build/linux-qt5\\\" -DQT_TESTLIB_LIB -I/workspaces/WeildScanner/build/linux-qt5/camerals2_tests_autogen/include -I/workspaces/WeildScanner -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtTest -isystem /usr/include/opencv4 -g -std=gnu++17 -fPIC -o CMakeFiles/camerals2_tests.dir/tests/camerals2_tests.cpp.o -c /workspaces/WeildScanner/tests/camerals2_tests.cpp",
+  "file": "/workspaces/WeildScanner/tests/camerals2_tests.cpp",
+  "output": "CMakeFiles/camerals2_tests.dir/tests/camerals2_tests.cpp.o"
+},
+{
+  "directory": "/workspaces/WeildScanner/build/linux-qt5",
+  "command": "/usr/bin/c++ -DNOMINMAX -DOPENCV_LINK_AS_SHARED -DPATH_NAME_CAMERA_PARAMS_FILE=\\\"/workspaces/settings/camera.xml\\\" -DPATH_NAME_FACE_MODELS_DIR=\\\"/workspaces/settings\\\" -DQT_CORE_LIB -DQT_NETWORK_LIB -DQT_TESTCASE_BUILDDIR=\\\"/workspaces/WeildScanner/build/linux-qt5\\\" -DQT_TESTLIB_LIB -I/workspaces/WeildScanner/build/linux-qt5/camerals2_tests_autogen/include -I/workspaces/WeildScanner -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtNetwork -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtTest -isystem /usr/include/opencv4 -g -std=gnu++17 -fPIC -o CMakeFiles/camerals2_tests.dir/apcamera/camerals2.cpp.o -c /workspaces/WeildScanner/apcamera/camerals2.cpp",
+  "file": "/workspaces/WeildScanner/apcamera/camerals2.cpp",
+  "output": "CMakeFiles/camerals2_tests.dir/apcamera/camerals2.cpp.o"
+}
+]

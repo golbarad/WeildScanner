@@ -1,0 +1,13 @@
+J:/WorkProjects/LaserScaner/WeildScanner/build/qtcreator-config-check/CMakeFiles/WeildScanner.dir
+J:/WorkProjects/LaserScaner/WeildScanner/build/qtcreator-config-check/CMakeFiles/dualframe_tests.dir
+J:/WorkProjects/LaserScaner/WeildScanner/build/qtcreator-config-check/CMakeFiles/test.dir
+J:/WorkProjects/LaserScaner/WeildScanner/build/qtcreator-config-check/CMakeFiles/edit_cache.dir
+J:/WorkProjects/LaserScaner/WeildScanner/build/qtcreator-config-check/CMakeFiles/rebuild_cache.dir
+J:/WorkProjects/LaserScaner/WeildScanner/build/qtcreator-config-check/CMakeFiles/list_install_components.dir
+J:/WorkProjects/LaserScaner/WeildScanner/build/qtcreator-config-check/CMakeFiles/install.dir
+J:/WorkProjects/LaserScaner/WeildScanner/build/qtcreator-config-check/CMakeFiles/install/local.dir
+J:/WorkProjects/LaserScaner/WeildScanner/build/qtcreator-config-check/CMakeFiles/install/strip.dir
+J:/WorkProjects/LaserScaner/WeildScanner/build/qtcreator-config-check/CMakeFiles/WeildScanner_autogen_timestamp_deps.dir
+J:/WorkProjects/LaserScaner/WeildScanner/build/qtcreator-config-check/CMakeFiles/WeildScanner_autogen.dir
+J:/WorkProjects/LaserScaner/WeildScanner/build/qtcreator-config-check/CMakeFiles/dualframe_tests_autogen_timestamp_deps.dir
+J:/WorkProjects/LaserScaner/WeildScanner/build/qtcreator-config-check/CMakeFiles/dualframe_tests_autogen.dir
