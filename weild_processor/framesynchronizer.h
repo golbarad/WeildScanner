@@ -13,17 +13,16 @@ public:
     struct DualFrame {
         cv::Mat left_frame;
         cv::Mat right_frame;
-        qint64 leftTimestampNs = 0;
-        qint64 rightTimestampNs = 0;
+        qint64 leftTimestampMs = 0;
+        qint64 rightTimestampMs = 0;
 
         bool empty() const { return left_frame.empty() && right_frame.empty(); }
     };
 
     explicit FrameSynchronizer(QObject *parent = nullptr);
     ~FrameSynchronizer() override;
-
     // потокобезопасный запуск синхрнизатора
-    bool start(QSize size, int fps = 80, qint64 max_skew_ms = 10000000);
+    bool start(QSize size, int fps = 80, int max_skew_ms = 10);
     void stop();
 
 signals:
@@ -31,7 +30,7 @@ signals:
     void captureError(QString message);
 
 private:
-    void acceptFrame(int id, const cv::Mat &image, qint64 timestampNs);
+    void acceptFrame(int id, const cv::Mat &image, qint64 timestampMs);
 
     CameraOpenCv *m_LeftCam;
     CameraOpenCv *m_RightCam;
@@ -40,8 +39,7 @@ private:
     QMutex m_mutex;
     // текущее изображение с двух камер
     DualFrame m_pending;
-    // макисмаьная задержка
-    qint64 m_max_skew_ms = 0;
+    int m_maxSkewMs = 0;
     bool m_running = false;
     quint64 m_generation = 0;
 };

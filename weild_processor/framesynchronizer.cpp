@@ -12,7 +12,7 @@ FrameSynchronizer::FrameSynchronizer(QObject *parent) : QObject(parent)
     for (int id = 0; id < 2; ++id) {
         connect(cameras[id], &ICamera::frameCaptured, this,
             [this, id](const cv::Mat &image, qint64 timestampNs) {
-                acceptFrame(id, image, timestampNs);
+                acceptFrame(id, image, timestampNs / 1'000'000);
             }, Qt::DirectConnection);
     }
 }
@@ -24,7 +24,7 @@ FrameSynchronizer::~FrameSynchronizer()
     //delete  m_RightCam;
 }
 
-bool FrameSynchronizer::start(QSize size, int fps, qint64 max_skew_ms)
+bool FrameSynchronizer::start(QSize size, int fps, int max_skew_ms)
 {
     stop();
     if (size.isEmpty() || fps <= 0 || max_skew_ms < 0) return false;
@@ -41,12 +41,12 @@ bool FrameSynchronizer::start(QSize size, int fps, qint64 max_skew_ms)
             }, Qt::QueuedConnection);
         if (camera->start(ICamera::Device{id, fps, size}) != ICamera::OperationResult::Success) {
             stop();
-            emit captureError(tr("Не удалось запустить камеру %1.").arg(id));
+            emit captureError(tr("Не удалось запустить /dev/video%1.").arg(id));
             return false;
         }
     }
     QMutexLocker lock(&m_mutex);
-    m_max_skew_ms = max_skew_ms;
+    m_maxSkewMs = max_skew_ms;
     m_running = true;
     return true;
 }
@@ -66,7 +66,7 @@ void FrameSynchronizer::stop()
     }
 }
 
-void FrameSynchronizer::acceptFrame(int id, const cv::Mat &image, qint64 timestampNs)
+void FrameSynchronizer::acceptFrame(int id, const cv::Mat &image, qint64 timestampMs)
 {
     if (image.empty()) return;
     QMutexLocker lock(&m_mutex);
@@ -75,17 +75,17 @@ void FrameSynchronizer::acceptFrame(int id, const cv::Mat &image, qint64 timesta
     // Храним только последний непарный кадр каждой камеры.
     if (id == 0) {
         m_pending.left_frame = image;
-        m_pending.leftTimestampNs = timestampNs;
+        m_pending.leftTimestampMs = timestampMs;
     } else {
         m_pending.right_frame = image;
-        m_pending.rightTimestampNs = timestampNs;
+        m_pending.rightTimestampMs = timestampMs;
     }
     if (m_pending.left_frame.empty() || m_pending.right_frame.empty()) return;
 
-    const auto delta = m_pending.leftTimestampNs - m_pending.rightTimestampNs;
-    if (delta < -m_max_skew_ms) {
+    const auto deltaMs = m_pending.leftTimestampMs - m_pending.rightTimestampMs;
+    if (deltaMs < -m_maxSkewMs) {
         m_pending.left_frame.release();
-    } else if (delta > m_max_skew_ms) {
+    } else if (deltaMs > m_maxSkewMs) {
         m_pending.right_frame.release();
     } else {
         const auto pair = m_pending;

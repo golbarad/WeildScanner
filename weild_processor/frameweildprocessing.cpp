@@ -7,7 +7,7 @@ void FrameWeildProcessing::processFrame(const FrameSynchronizer::DualFrame &fram
     Q_ASSERT(QThread::currentThread() == thread());
     WeildDetect::Result result;
     result.frameId = id;
-    //result.timestampNs = timestamp;
+    //result.timestampMs = timestamp;
     try {
         QString error;
         if (m_detect.configure(parameters,calibration,&error))

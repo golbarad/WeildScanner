@@ -40,24 +40,27 @@ private slots:
         QSignalSpy pairs(&sync, &FrameSynchronizer::frameReady);
         QVERIFY(sync.start({100,100}, 80, 10));
         QVERIFY(devices[0] && devices[1] && devices[0] != devices[1]);
-        devices[0]->frameCaptured(left, 10);
-        devices[1]->frameCaptured(right, 21);
+        constexpr qint64 ms = 1'000'000;
+        constexpr qint64 base = 10'000'000'000LL;
+        devices[0]->frameCaptured(left, base + 11*ms - 1);
+        devices[1]->frameCaptured(right, base + 21*ms);
         QCOMPARE(pairs.count(), 0);
-        devices[0]->frameCaptured(left, 31);
+        // После отсечения долей миллисекунды разница равна ровно 10 мс.
+        devices[0]->frameCaptured(left, base + 31*ms + 500'000);
         QCOMPARE(pairs.count(), 1);
         auto pair = pairs.takeFirst().first().value<FrameSynchronizer::DualFrame>();
-        QCOMPARE(pair.leftTimestampNs, qint64(31));
-        QCOMPARE(pair.rightTimestampNs, qint64(21));
+        QCOMPARE(pair.leftTimestampMs, base / ms + 31);
+        QCOMPARE(pair.rightTimestampMs, base / ms + 21);
 
-        devices[1]->frameCaptured(right, 32);
-        devices[0]->frameCaptured(left, 50);
-        devices[0]->frameCaptured(left, 51);
+        devices[1]->frameCaptured(right, base + 32*ms);
+        devices[0]->frameCaptured(left, base + 50*ms);
+        devices[0]->frameCaptured(left, base + 51*ms);
         QCOMPARE(pairs.count(), 0);
-        devices[1]->frameCaptured(right, 52);
+        devices[1]->frameCaptured(right, base + 52*ms);
         QCOMPARE(pairs.count(), 1);
         pair = pairs.takeFirst().first().value<FrameSynchronizer::DualFrame>();
-        QCOMPARE(pair.leftTimestampNs, qint64(51));
-        QCOMPARE(pair.rightTimestampNs, qint64(52));
+        QCOMPARE(pair.leftTimestampMs, base / ms + 51);
+        QCOMPARE(pair.rightTimestampMs, base / ms + 52);
 
         devices[0]->frameCaptured(left, 60);
         sync.stop();

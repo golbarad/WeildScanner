@@ -106,27 +106,23 @@ CameraOpenCv::OperationResult CameraOpenCv::startCamera(int id, int fps, QSize s
 {
     return runInCameraThread([this,id,fps,size]{
         stopInThread();
-        constexpr auto backend=cv::CAP_V4L2;
-        // Настройка формата arducam
-        const auto pipeline=QStringLiteral(
-            "v4l2src device=/dev/video%1 io-mode=mmap ! "
-            "video/x-raw,format=GRAY8,width=%2,height=%3 ! videoconvert ! "
-            "video/x-raw,format=BGR ! appsink drop=true max-buffers=1 sync=false")
-            .arg(id).arg(size.width()).arg(size.height());
-        const bool configured=m_cap.open(pipeline.toStdString());
-        //if (!configured)
-//        {
-//            if (!m_cap.open(id,backend)) {
-//                emit captureError("Cannot open camera");
-//                return false;
-//            }
-//            m_cap.set(cv::CAP_PROP_FRAME_WIDTH,size.width());
-//            m_cap.set(cv::CAP_PROP_FRAME_HEIGHT,size.height());
-//            m_cap.set(cv::CAP_PROP_FPS,fps);
-//            m_cap.set(cv::CAP_PROP_BUFFERSIZE,1);
-//        }
-        m_mode=Mode::Camera;
+        const auto device = QStringLiteral("/dev/video%1").arg(id);
+        if (!m_cap.open(id, cv::CAP_V4L2)) {
+            emit captureError(tr("Не удалось открыть камеру %1").arg(device));
+            return false;
+        }
+        // Устаанваливеам Формат GRAY8 для монохромной Arducam
+        m_cap.set(cv::CAP_PROP_FOURCC,cv::VideoWriter::fourcc('G', 'R', 'E', 'Y'));
+        m_cap.set(cv::CAP_PROP_FRAME_WIDTH, size.width());
+        m_cap.set(cv::CAP_PROP_FRAME_HEIGHT, size.height());
+        if (!m_cap.set(cv::CAP_PROP_FPS, fps))
+            qInfo() << device << "частоту задаёт драйвер, частота опроса (Гц):" << fps;
+        m_cap.set(cv::CAP_PROP_BUFFERSIZE, 1);
+
+        m_deviceId = id;
+        m_mode = Mode::Camera;
         startTimer(fps);
+
         return true;
     });
 }
@@ -182,6 +178,9 @@ void CameraOpenCv::captureCameraFrame()
         }
         const auto timestampNs = std::chrono::duration_cast<std::chrono::nanoseconds>(
             std::chrono::steady_clock::now().time_since_epoch()).count();
+        if (m_mode == Mode::Camera && m_frameCounter == 0)
+            qInfo().noquote() << tr("/dev/video%1: получен первый кадр %2×%3")
+                .arg(m_deviceId).arg(image.cols).arg(image.rows);
         emit frameCaptured(image, timestampNs);
         if (isSignalConnected(QMetaMethod::fromSignal(&CameraOpenCv::frameCap))) emit frameCap(image.clone());
         ++m_frameCounter;

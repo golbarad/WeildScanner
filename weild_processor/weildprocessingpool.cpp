@@ -37,11 +37,9 @@ WeildProcessingPool::~WeildProcessingPool()
 bool WeildProcessingPool::configure(const WeildDetect::Parameters &p,
     const WeildDetect::Calibration &c, QString *error)
 {
-    qDebug() << " gtkhjjjkrth56jkotyjk "  << m_parameters.maxSaturatedWidth;
     Q_ASSERT(QThread::currentThread()==thread());
     if (!p.valid(error) || (!c.cameraMatrix.empty() && !c.valid(error))) return false;
     m_parameters=p; m_calibration=c.clone();
-    std::cout << " s "  << m_parameters.maxSaturatedWidth;
     reset();
     return true;
 }
@@ -98,9 +96,9 @@ void WeildProcessingPool::sendResult()
         });
 }
 
-void WeildProcessingPool::submitFrame(const cv::Mat &image, qint64 timestamp)
+void WeildProcessingPool::submitFrame(const cv::Mat &image, qint64 timestampNs)
 {
-    submitPair({image.clone(), {}, timestamp, 0});
+    submitPair({image.clone(), {}, timestampNs / 1'000'000, 0});
 }
 
 void WeildProcessingPool::submitPair(const FrameSynchronizer::DualFrame &frames)
@@ -109,7 +107,7 @@ void WeildProcessingPool::submitPair(const FrameSynchronizer::DualFrame &frames)
     if (m_stopping || frames.left_frame.empty()) return;
     if (!m_pending.frames.empty())
         ++m_dropped;
-    m_pending={frames,++m_nextFrame,m_generation,frames.leftTimestampNs};
+    m_pending={frames,++m_nextFrame,m_generation,frames.leftTimestampMs};
     if (!m_sendingScheduled) {
         m_sendingScheduled=true;
         //QMetaObject::invokeMethod(this,[this]{sendResult();},Qt::QueuedConnection);

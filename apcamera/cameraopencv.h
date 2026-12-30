@@ -33,6 +33,7 @@ private:
     enum class Mode { Stopped, Camera, Video, Synthetic };
     Mode m_mode=Mode::Stopped;
     quint64 m_frameCounter=0;
+    int m_deviceId=-1;
     cv::VideoCapture m_cap;
     QTimer *m_timerCap=nullptr;
 

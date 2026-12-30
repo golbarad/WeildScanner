@@ -397,10 +397,11 @@ WeildDetect::Result WeildDetect::process(const cv::Mat &image, quint64 id, qint6
             else cv::cvtColor(image,gray,image.channels()==3 ? cv::COLOR_BGR2GRAY : cv::COLOR_BGRA2GRAY);
             r.overlay.left_frame = image;
             r.laserPixels = extractLine(gray);
-            // Захватываемя область
+            // Выделяем захватываемя область
             cv::Rect roi=m_parameters.target_rect.empty() ? cv::Rect(0,0,gray.cols,gray.rows) :
                 m_parameters.target_rect & cv::Rect(0,0,gray.cols,gray.rows);
             r.quality = roi.width > 0 ? double(r.laserPixels.size())/roi.width : 0;
+
             if (r.laserPixels.size() < size_t(m_parameters.minPoints) || r.quality < m_parameters.minCoverage)
                 r.diagnostic = QObject::tr("Laser line missing or insufficient coverage");
             else if (triangulate(r,image.size()))

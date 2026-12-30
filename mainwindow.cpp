@@ -158,9 +158,10 @@ void MainWindow::configureSource(bool synthetic, CameraBackend backend)
 void MainWindow::switchToDefCamera()
 {
     configureSource(false,CameraBackend::Stereo);
-    const auto size=m_realCalibration.valid() ? m_realCalibration.imageSize : cv::Size(1280,720);
-    if (m_frameSynchronizer.start(QSize(size.width,size.height),80))
-        m_sourceLabel->setText(tr("Камеры 0 и 1 · запрос 80 FPS · %1")
+    auto size=m_realCalibration.valid() ? m_realCalibration.imageSize : cv::Size(1280,720);
+    int fps = 80;
+    if (m_frameSynchronizer.start(QSize(size.width,size.height),fps))
+        m_sourceLabel->setText(tr("Камеры 0 и 1 · запрос %1 FPS · %2").arg(fps)
             .arg(m_realCalibration.valid() ? tr("калибровка загружена") : tr("калибровка отсутствует")));
 }
 
